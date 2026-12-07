@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Med-Surg Practice Quiz</title>
+<style>
+  :root {
+    --deep: #021526; --mid: #06345c; --sea: #0b6e99; --aqua: #38bdf8; --foam: #e0f7ff;
+    --glass: rgba(255,255,255,.08); --edge: rgba(255,255,255,.18);
+    --good: #34d399; --bad: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--foam); display: grid; place-items: center; padding: 24px 16px;
+    background: radial-gradient(ellipse at top, var(--sea), var(--mid) 45%, var(--deep));
+    overflow-x: hidden;
+  }
+  /* drifting light blobs behind the glass */
+  .blob { position: fixed; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; animation: drift 18s ease-in-out infinite alternate; }
+  .b1 { width: 380px; height: 380px; background: #0ea5e9; top: -80px; left: -60px; }
+  .b2 { width: 320px; height: 320px; background: #14b8a6; bottom: -60px; right: -40px; animation-delay: -6s; }
+  .b3 { width: 260px; height: 260px; background: #6366f1; top: 40%; left: 55%; opacity: .3; animation-delay: -12s; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } * { transition: none !important; } }
+
+  .card {
+    width: min(680px, 100%); padding: 32px; border-radius: 24px;
+    background: var(--glass); border: 1px solid var(--edge);
+    backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, #7dd3fc, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.sub { margin: 0 0 24px; opacity: .75; }
+  .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; margin: 20px 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip, .btn, .opt { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--edge); transition: .2s; }
+  .chip { padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.05); font-size: .9rem; }
+  .chip[aria-pressed="true"] { background: rgba(56,189,248,.25); border-color: var(--aqua); }
+  .btn {
+    margin-top: 28px; padding: 14px 28px; border-radius: 14px; font-weight: 600;
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6); border: none; box-shadow: 0 8px 24px rgba(14,165,233,.4);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.08); border: 1px solid var(--edge); box-shadow: none; }
+  :focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+
+  .top { display: flex; justify-content: space-between; font-size: .85rem; opacity: .8; }
+  .bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); margin: 10px 0 24px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #5eead4); transition: width .4s; }
+  .topic { display: inline-block; font-size: .75rem; padding: 4px 10px; border-radius: 99px; background: rgba(94,234,212,.15); color: #99f6e4; }
+  h2 { font-size: 1.25rem; line-height: 1.45; margin: 12px 0 20px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.06); display: flex; gap: 12px; align-items: center; }
+  .opt:hover:not(:disabled) { background: rgba(56,189,248,.15); border-color: var(--aqua); }
+  .opt b { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.1); font-size: .85rem; }
+  .opt.good { background: rgba(52,211,153,.18); border-color: var(--good); }
+  .opt.bad { background: rgba(251,113,133,.18); border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+  .why { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(2,21,38,.35); border-left: 3px solid var(--aqua); line-height: 1.5; }
+  .why strong.ok { color: var(--good); } .why strong.no { color: var(--bad); }
+
+  .ring { width: 160px; height: 160px; margin: 8px auto 16px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(#5eead4 calc(var(--p) * 1%), rgba(255,255,255,.1) 0); }
+  .ring div { width: 128px; height: 128px; border-radius: 50%; background: var(--mid); display: grid; place-items: center; font-size: 2rem; font-weight: 700; }
+  .center { text-align: center; }
+  .review { margin-top: 20px; display: grid; gap: 10px; }
+  .review div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--edge); font-size: .92rem; line-height: 1.45; }
+  .review em { color: #99f6e4; font-style: normal; }
+  a { color: #7dd3fc; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<main class="card" id="app" aria-live="polite">
+  <!-- start screen -->
+  <section id="start">
+    <h1>Med-Surg <span>Practice Quiz</span></h1>
+    <p class="sub">Questions drawn from the lecture slides. Pick topics and dive in.</p>
+    <div class="label">Topics</div>
+    <div class="chips" id="topics"></div>
+    <div class="label">Questions</div>
+    <div class="chips" id="counts"></div>
+    <button class="btn" id="go">Start quiz →</button>
+    <p class="sub" style="margin-top:20px;font-size:.85rem">Tip: press 1–4 to answer, Enter for next. <a href="index.html">Download the slides</a></p>
+  </section>
+
+  <!-- question screen -->
+  <section id="play" hidden>
+    <div class="top"><span id="qnum"></span><span id="live"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <span class="topic" id="qtopic"></span>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="why" id="why" hidden></div>
+    <button class="btn" id="next" hidden>Next →</button>
+  </section>
+
+  <!-- results screen -->
+  <section id="done" class="center" hidden>
+    <h1>Quiz <span>complete</span></h1>
+    <div class="ring" id="ring"><div id="pct"></div></div>
+    <p class="sub" id="summary"></p>
+    <button class="btn" id="again">Try again</button>
+    <button class="btn ghost" id="home">Change topics</button>
+    <div class="review" id="review" style="text-align:left"></div>
+  </section>
+</main>
+
+<script>
+// [topic, question, correct answer, [wrong answers], explanation] — all from the lecture slides
+const Q = [
+  ["Arterial Disorders", "A cramp-type pain in the legs that comes on with exercise and is relieved by rest is called:", "Intermittent claudication", ["Rest pain", "Raynaud's phenomenon", "Venous stasis pain"], "Intermittent claudication happens because diseased arteries can't meet the extra oxygen demand of exercising muscle."],
+  ["Arterial Disorders", "Rubor (reddish-blue colour) appearing when a limb is placed in a dependent position suggests:", "Severe peripheral arterial damage", ["Deep vein thrombosis", "Lymphatic obstruction", "Normal capillary refill"], "Damaged vessels that can't constrict stay dilated, producing rubor within 20 seconds to 2 minutes of dependency."],
+  ["Arterial Disorders", "How should peripheral pulses be palpated?", "Bilaterally and simultaneously, comparing both sides", ["One side at a time, starting distally", "Only on the affected limb", "With the limb elevated above the heart"], "Comparing both sides together checks symmetry in rate, rhythm and quality."],
+  ["Arterial Disorders", "When pulses can't be reliably palpated, the nurse can use:", "A handheld continuous-wave Doppler", ["An ECG", "A pulse oximeter on the toe", "A sphygmomanometer alone"], "The Doppler picks up sound reflected from moving blood cells."],
+  ["Arterial Disorders", "Why does a gradual arterial occlusion carry less risk of sudden tissue death than a sudden one?", "Collateral circulation has time to develop", ["Blood viscosity falls", "Veins take over arterial flow", "Tissue oxygen demand drops to zero"], "Slow occlusion lets collateral vessels form, so tissue can adapt."],
+
+  ["Cardiomyopathy", "Which is the most common type of cardiomyopathy?", "Dilated", ["Hypertrophic", "Restrictive", "Takotsubo"], "Dilated cardiomyopathy is the most common type and often follows infectious myocarditis."],
+  ["Cardiomyopathy", "Takotsubo cardiomyopathy is a transient syndrome that mimics:", "Acute coronary syndrome", ["Pulmonary embolism", "Pericarditis", "Aortic dissection"], "Patients have chest pain, ST elevation and raised enzymes, but angiography shows no significant coronary artery disease."],
+  ["Cardiomyopathy", "The diagnosis of dilated cardiomyopathy is based in most patients on:", "Doppler echocardiography", ["Chest x-ray", "Serum BNP alone", "Exercise stress test"], "Echo is the basis for diagnosis; x-ray, ECG and BNP add supporting information."],
+
+  ["Coronary Artery Disease", "What is the earliest lesion of atherosclerosis?", "Fatty streak", ["Fibrous plaque", "Complicated lesion", "Thrombus"], "Fatty streaks (lipid-filled smooth muscle cells) can be seen in the coronary arteries by age 15."],
+  ["Coronary Artery Disease", "C-reactive protein (CRP) is best described as:", "A nonspecific marker of inflammation made by the liver", ["A specific marker of myocardial necrosis", "A clotting factor", "A type of LDL cholesterol"], "CRP rises with systemic inflammation and chronic elevation is linked to unstable plaques."],
+  ["Coronary Artery Disease", "Which stage of atherosclerotic lesion is the most dangerous?", "Complicated lesion", ["Fatty streak", "Fibrous plaque", "Endothelial injury"], "Plaque instability, ulceration and rupture lead to platelet buildup and thrombus."],
+
+  ["Coagulation", "Thrombocytopenia is a platelet count below:", "150,000/μL", ["400,000/μL", "50,000/μL", "250,000/μL"], "Below 150,000/μL (150 × 10⁹/L) is thrombocytopenia."],
+  ["Coagulation", "In immune thrombocytopenic purpura (ITP), platelets are destroyed because:", "They are coated with antibodies and removed by spleen macrophages", ["The bone marrow stops making them entirely", "Heparin binds to them", "They are used up forming microthrombi"], "ITP is primarily autoimmune; antibody-coated platelets are seen as foreign in the spleen."],
+  ["Coagulation", "Most cases of thrombotic thrombocytopenic purpura (TTP) are caused by a deficiency of:", "ADAMTS13", ["Factor VIII", "Vitamin K", "Antithrombin III"], "Without ADAMTS13, very large von Willebrand factor multimers drive platelet aggregation."],
+  ["Coagulation", "Why is TTP considered a medical emergency?", "Bleeding and clotting occur at the same time", ["It always causes stroke", "Platelet count is always zero", "It is highly contagious"], "Simultaneous bleeding and clotting make TTP an emergency."],
+
+  ["Red Blood Cells", "A microcytic, hypochromic anemia has an MCV of:", "Less than 80 fL", ["80–100 fL", "More than 100 fL", "Exactly 90 fL"], "Small, pale cells (MCV <80 fL, MCH <27 pg). Iron deficiency is the classic cause."],
+  ["Red Blood Cells", "Which is a cause of macrocytic (megaloblastic) anemia?", "Vitamin B12 deficiency", ["Iron deficiency", "Thalassemia", "Lead poisoning"], "B12 and folate deficiency give large cells with MCV >100 fL."],
+  ["Red Blood Cells", "In hemolytic anemia, which lab findings are expected?", "Raised bilirubin and raised reticulocyte count", ["Low bilirubin and low reticulocytes", "Raised ferritin only", "Low erythropoietin"], "Broken-down hemoglobin raises bilirubin; hypoxia drives erythropoietin, which raises reticulocytes."],
+  ["Red Blood Cells", "Anemia from chronic kidney disease is mainly due to:", "Decreased erythropoietin production", ["Iron overload", "Increased RBC destruction in the spleen", "Vitamin B6 deficiency"], "The kidneys make erythropoietin; renal dysfunction lowers it, giving a normocytic anemia."],
+
+  ["Heart Failure", "What is the hallmark of systolic heart failure?", "A decreased left ventricular ejection fraction", ["A normal ejection fraction", "Stiff ventricles that can't fill", "Bradycardia"], "Systolic HF usually means EF below 45%; normal EF is 55–60%."],
+  ["Heart Failure", "Diastolic heart failure is best described as:", "Inability of the ventricles to relax and fill", ["Inability of the ventricles to contract", "Failure of the SA node", "Leaking of the mitral valve"], "It's often called HF with normal EF, with high filling pressures from stiff ventricles."],
+  ["Heart Failure", "The primary risk factors for heart failure are:", "Hypertension and coronary artery disease", ["Asthma and COPD", "Anemia and infection", "Hypothyroidism and obesity"], "Most HF patients have a history of hypertension; CAD is the other primary risk factor."],
+  ["Heart Failure", "A normal ejection fraction is about:", "55% to 60%", ["25% to 30%", "35% to 45%", "80% to 90%"], "Normal EF is 55–60%. Systolic HF is usually below 45% and can be as low as 10%."],
+
+  ["Hypertension", "Hypertension is defined as a persistent BP of:", "SBP ≥140 mm Hg or DBP ≥90 mm Hg", ["SBP ≥120 or DBP ≥80", "SBP ≥160 or DBP ≥100", "SBP ≥130 only"], "SBP 140+ or DBP 90+, or current use of antihypertensives. 120–139 / 80–89 is prehypertension."],
+  ["Hypertension", "Primary (essential) hypertension accounts for what share of cases?", "90% to 95%", ["5% to 10%", "50%", "About 75%"], "Primary hypertension has no identified cause; secondary accounts for the other 5–10%."],
+  ["Hypertension", "What is the hemodynamic hallmark of hypertension?", "Persistently increased systemic vascular resistance", ["Persistently increased heart rate", "Low cardiac output", "Low blood volume"], "Early on CO may rise, but later SVR rises and CO returns to normal."],
+  ["Hypertension", "The principal factor determining vascular resistance is:", "The radius of the small arteries and arterioles", ["Blood viscosity", "Length of the aorta", "Heart rate"], "A small change in arteriole radius causes a major change in SVR."],
+
+  ["Intro to Med-Surg", "Where did Florence Nightingale receive her initial nursing education?", "Deaconess Institute of Kaiserswerth, Germany", ["St. Thomas Hospital, London", "Sisters of Charity, Paris", "Johns Hopkins, USA"], "Kaiserswerth was founded in 1836; she later set up the Nightingale Training School at St. Thomas (1860)."],
+  ["Intro to Med-Surg", "The Academy of Medical-Surgical Nurses (AMSN) was founded in:", "1991", ["1911", "1974", "2000"], "AMSN was founded in 1991 and published its own Scope and Standards in 1996."],
+  ["Intro to Med-Surg", "Medical-surgical nursing focuses on:", "Comprehensive, total care of adults rather than one organ system", ["Care of children only", "A single organ system", "Only patients in theatre"], "It covers adults with known or predicted physiologic alterations, with holistic care."],
+
+  ["Leukopenia", "Neutropenia is defined as an absolute neutrophil count (ANC) below:", "1000 cells/μL", ["4000 cells/μL", "7700 cells/μL", "100 cells/μL"], "ANC <1000 is neutropenia; <500 is severe neutropenia."],
+  ["Leukopenia", "How is the absolute neutrophil count calculated?", "Total WBC count × percentage of neutrophils", ["Total WBC count ÷ platelet count", "Neutrophils + lymphocytes", "Hemoglobin × hematocrit"], "ANC = total WBC × % neutrophils."],
+  ["Leukopenia", "The term 'nadir' in a chemotherapy patient means:", "The lowest point of the blood counts", ["The highest temperature reached", "The last dose of chemotherapy", "The start of remission"], "Nadir is the lowest point of neutrophils (and other cells) after chemotherapy."],
+  ["Leukopenia", "A fever in a neutropenic patient should be:", "Assumed to be caused by infection", ["Ignored unless above 40 °C", "Treated as drug fever", "Assumed to be from dehydration"], "Classic signs of inflammation may be absent, so fever is treated as infection."],
+
+  ["Neoplastic Disorders", "In acute leukemia, leukocyte development is halted at the:", "Blast phase", ["Mature neutrophil phase", "Plasma cell phase", "Reticulocyte phase"], "Acute leukemia gives mostly undifferentiated blasts; chronic leukemia gives mostly mature cells."],
+  ["Neoplastic Disorders", "About what share of acute leukemias in adults is AML?", "80%", ["20%", "50%", "95%"], "AML is about 80% of adult acute leukemias, with peak incidence at age 67."],
+  ["Neoplastic Disorders", "Patients with acute promyelocytic leukemia have a higher risk of:", "Bleeding and DIC", ["Polycythemia", "Hypertension", "Kidney stones"], "They have an underlying coagulopathy and more DIC."],
+
+  ["Cardiovascular Overview", "The electrical impulse of the heart normally starts in the:", "Sinoatrial (SA) node", ["Atrioventricular (AV) node", "Bundle of His", "Purkinje fibres"], "SA node → atria → AV node → bundle of His → bundle branches → Purkinje fibres."],
+  ["Cardiovascular Overview", "Preload is the:", "Volume of blood in the ventricles at the end of diastole", ["Resistance the LV pumps against", "Blood pumped per minute", "Pressure in the aorta during systole"], "Afterload is the resistance the LV pumps against."],
+  ["Cardiovascular Overview", "In 90% of people, the AV node gets its blood supply from the:", "Right coronary artery", ["Left anterior descending artery", "Left circumflex artery", "Coronary sinus"], "That's why RCA blockage often causes serious conduction defects."],
+  ["Cardiovascular Overview", "Blood flow into the coronary arteries happens mainly during:", "Diastole", ["Systole", "Isovolumetric contraction", "Atrial kick only"], "Coronary perfusion happens mainly during diastole."],
+
+  ["Valvular Disorders", "Most cases of adult mitral stenosis are caused by:", "Rheumatic heart disease", ["Myocardial infarction", "Hypertension", "Infective endocarditis"], "Rheumatic endocarditis scars the leaflets, giving the 'fish mouth' valve."],
+  ["Valvular Disorders", "The primary symptom of mitral stenosis is:", "Exertional dyspnea", ["Chest pain at rest", "Syncope", "Leg swelling"], "Exertional dyspnea comes from reduced lung compliance."],
+  ["Valvular Disorders", "An overloaded left atrium in mitral stenosis puts the patient at risk of:", "Atrial fibrillation", ["Ventricular tachycardia", "Heart block", "Aortic dissection"], "AF can lead to stasis, emboli and stroke."],
+];
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topics = [...new Set(Q.map(q => q[0]))];
+let picked = new Set(topics), count = 10, deck = [], i = 0, score = 0, misses = [], answered = false;
+
+function chip(label, on, onClick) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", on); b.onclick = onClick;
+  return b;
+}
+function drawStart() {
+  const t = $("topics"); t.innerHTML = "";
+  t.append(chip("All", picked.size === topics.length, () => { picked = picked.size === topics.length ? new Set() : new Set(topics); drawStart(); }));
+  topics.forEach(name => t.append(chip(name, picked.has(name), () => { picked.has(name) ? picked.delete(name) : picked.add(name); drawStart(); })));
+  const c = $("counts"); c.innerHTML = "";
+  [10, 20, "All"].forEach(n => c.append(chip(n, count === n, () => { count = n; drawStart(); })));
+  $("go").disabled = picked.size === 0;
+  $("go").style.opacity = picked.size ? 1 : .4;
+}
+function show(id) { ["start", "play", "done"].forEach(s => $(s).hidden = s !== id); }
+
+function begin() {
+  const pool = shuffle(Q.filter(q => picked.has(q[0])));
+  deck = count === "All" ? pool : pool.slice(0, count);
+  i = 0; score = 0; misses = [];
+  show("play"); ask();
+}
+function ask() {
+  const [topic, text, right, wrong] = deck[i];
+  answered = false;
+  $("qnum").textContent = `Question ${i + 1} of ${deck.length}`;
+  $("live").textContent = `Score ${score}`;
+  $("prog").style.width = (i / deck.length * 100) + "%";
+  $("qtopic").textContent = topic;
+  $("qtext").textContent = text;
+  $("why").hidden = $("next").hidden = true;
+  const box = $("opts"); box.innerHTML = "";
+  shuffle([right, ...wrong]).forEach((opt, k) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.innerHTML = `<b>${k + 1}</b><span></span>`;
+    b.querySelector("span").textContent = opt;
+    b.onclick = () => pick(b, opt);
+    box.append(b);
+  });
+  box.firstChild.focus();
+}
+function pick(btn, opt) {
+  if (answered) return;
+  answered = true;
+  const [, text, right, , why] = deck[i];
+  const ok = opt === right;
+  if (ok) score++; else misses.push(deck[i]);
+  [...$("opts").children].forEach(b => {
+    b.disabled = true;
+    if (b.querySelector("span").textContent === right) b.classList.add("good");
+  });
+  if (!ok) btn.classList.add("bad");
+  $("why").innerHTML = `<strong class="${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."}</strong> `;
+  $("why").append(why);
+  $("why").hidden = false;
+  $("live").textContent = `Score ${score}`;
+  $("next").textContent = i + 1 < deck.length ? "Next →" : "See results →";
+  $("next").hidden = false; $("next").focus();
+}
+function next() {
+  if (++i < deck.length) return ask();
+  const pct = Math.round(score / deck.length * 100);
+  $("ring").style.setProperty("--p", pct);
+  $("pct").textContent = pct + "%";
+  $("summary").textContent = `You got ${score} of ${deck.length} right. ` + (pct >= 80 ? "Excellent work! 🌊" : pct >= 60 ? "Good. Review the misses below." : "Keep at it. Review the misses below.");
+  const r = $("review"); r.innerHTML = "";
+  misses.forEach(([topic, text, right]) => {
+    const d = document.createElement("div");
+    d.innerHTML = `<span class="topic"></span><br>`;
+    d.querySelector(".topic").textContent = topic;
+    d.append(text, document.createElement("br"));
+    const em = document.createElement("em"); em.textContent = "✓ " + right; d.append(em);
+    r.append(d);
+  });
+  show("done");
+}
+
+$("go").onclick = () => picked.size && begin();
+$("next").onclick = next;
+$("again").onclick = begin;
+$("home").onclick = () => { show("start"); drawStart(); };
+document.addEventListener("keydown", e => {
+  if ($("play").hidden) return;
+  const n = parseInt(e.key);
+  if (n >= 1 && n <= 4 && !answered) $("opts").children[n - 1]?.click();
+  else if (e.key === "Enter" && answered && document.activeElement !== $("next")) next();
+});
+drawStart();
+</script>
+</body>
+</html>

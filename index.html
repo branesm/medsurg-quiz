@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Med-Surg Lecture Slides</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 1.5rem; }
+  ul { list-style: none; padding: 0; }
+  li { border-bottom: 1px solid #eee; }
+  a { display: block; padding: 12px 4px; color: #0a58ca; text-decoration: none; }
+  a:hover, a:focus { background: #f3f6ff; }
+</style>
+</head>
+<body>
+<h1>Med-Surg Lecture Slides</h1>
+<p>Tap a file to download it (PowerPoint). Or <a href="quiz.html" style="display:inline;padding:0">take the practice quiz →</a></p>
+<ul id="files"></ul>
+<script>
+const files = [
+  "Introduction to Medical Surgical Nursing.pptx",
+  "Overview of the Cardiovascular System_a0f0a0c88badb71f5b6db2ae853e1f6a.pptx",
+  "Coronary Artery Disease_3448bd5202796b148708ff5960c8a287.pptx",
+  "Heart Failure_f1b8504ff6d2ddd1ce13f1709f4e9a2e.pptx",
+  "Hypertension_103604.pptx",
+  "Arterial Disorders.pptx",
+  "Valvular Disorders_2e0ba2ef512b596f3d4e733edcc785d6.pptx",
+  "Cardiomyopathy  Dysthymias _72a29e232fe7e8b85c84ff70c2b03644.pptx",
+  "Assessment of Hematologic Function & Treatment Modalities_084830.pptx",
+  "Disorders of the Red Blood Cells_064147.pptx",
+  "Leukopenia  Myelodysplastic Syndrome_f15347c5385022c155cc3170e8e61e7a.pptx",
+  "Disorders of Coagulation_dc1c510d40a747fecfaa06a0c8b05a83.pptx",
+  "Neoplastic Disorders_f4e9ca408e9c512388664e069519ed71.pptx",
+];
+const ul = document.getElementById("files");
+for (const f of files) {
+  const a = document.createElement("a");
+  a.href = encodeURIComponent(f);
+  a.download = "";
+  // strip the "_hash" suffix and extension for a readable label
+  a.textContent = f.replace(/_[0-9a-f]+\.pptx$|\.pptx$/i, "").replace(/\s+/g, " ").trim();
+  const li = document.createElement("li");
+  li.append(a);
+  ul.append(li);
+}
+</script>
+</body>
+</html>
