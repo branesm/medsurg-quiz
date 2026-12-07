@@ -59,6 +59,18 @@
   .opt.good { background: rgba(52,211,153,.18); border-color: var(--good); }
   .opt.bad { background: rgba(251,113,133,.18); border-color: var(--bad); }
   .opt:disabled { cursor: default; }
+  .hint { display: block; font-size: .85rem; opacity: .75; margin-bottom: 8px; }
+  .ans { width: 100%; padding: 14px 16px; border-radius: 14px; font: inherit; color: inherit; resize: vertical;
+    background: rgba(255,255,255,.06); border: 1px solid var(--edge); }
+  .ans:focus { border-color: var(--aqua); outline: none; box-shadow: 0 0 0 3px rgba(56,189,248,.25); }
+  .ans.good { border-color: var(--good); background: rgba(52,211,153,.12); }
+  .ans.bad { border-color: var(--bad); background: rgba(251,113,133,.12); }
+  .btn.small { margin-top: 12px; padding: 10px 20px; justify-self: start; }
+  .pts { display: grid; gap: 8px; margin-top: 16px; }
+  .pts label { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+    background: rgba(255,255,255,.05); border: 1px solid var(--edge); }
+  .pts input { width: 18px; height: 18px; accent-color: #14b8a6; }
+  .pts label.good { border-color: var(--good); } .pts label.bad { border-color: var(--bad); opacity: .8; }
   .why { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(2,21,38,.35); border-left: 3px solid var(--aqua); line-height: 1.5; }
   .why strong.ok { color: var(--good); } .why strong.no { color: var(--bad); }
 
@@ -86,8 +98,11 @@
     <p class="sub">Questions drawn from the lecture slides. Pick topics and dive in.</p>
     <div class="label">Topics</div>
     <div class="chips" id="topics"></div>
+    <div class="label">Question type</div>
+    <div class="chips" id="types"></div>
     <div class="label">Questions</div>
     <div class="chips" id="counts"></div>
+    <p class="sub" id="avail" style="margin:14px 0 0;font-size:.85rem"></p>
     <button class="btn" id="go">Start quiz →</button>
     <p class="sub" style="margin-top:20px;font-size:.85rem">Tip: press 1–4 to answer, Enter for next. <a href="index.html">Download the slides</a></p>
   </section>
@@ -265,6 +280,9 @@ const Q = [
   ["Valvular Disorders", "Pulmonic stenosis is almost always:", "Congenital", ["Caused by IV drug use", "Caused by MI", "Caused by hypertension"], "Tricuspid stenosis is linked to rheumatic fever or IV drug use."],
 
   ["Hematology Assessment", "The physical assessment for a hematologic disorder should pay careful attention to the:", "Skin, oral cavity, lymph nodes and spleen", ["Eyes, ears and nose only", "Reflexes and gait", "Lungs and bowel sounds only"], "Ethnicity, family history, nutrition and medications are also important in the history."],
+  ["Hematology Assessment", "Why are ethnicity and family history useful in a hematologic assessment?", "Many blood disorders are more common in certain ethnic groups", ["They decide the patient's blood type", "They replace the need for a CBC", "They show how fast the patient will recover"], "Inherited and ethnic patterns help point toward a likely diagnosis."],
+  ["Hematology Assessment", "Why ask about herbal supplements and over-the-counter drugs in a hematologic history?", "Some blood conditions are caused by certain herbs or medications", ["Herbs never affect the blood", "Only to check for allergies", "To calculate the drug dose"], "Several conditions come from nutritional deficiencies or from herbs and medications."],
+  ["Hematology Assessment", "Besides the symptoms themselves, the hematologic assessment should also look at:", "The impact on functional ability, distress and coping", ["Only the patient's blood type", "The patient's job title", "Nothing else"], "Careful attention to onset, severity and contributing factors also helps tell causes apart."],
 ];
 
 // which lecture deck each topic comes from (shown under every question)
@@ -285,10 +303,98 @@ const SRC = {
 };
 console.assert(Q.every(q => SRC[q[0]] && q[3].length === 3 && !q[3].includes(q[2])), "every question needs a source and 3 distinct wrong answers");
 
+// Fill in the blank: [topic, sentence with ____, accepted answers (first one is shown as the answer), explanation]
+const F = [
+  ["Coagulation", "Hemophilia A is a deficiency of clotting factor ____.", ["VIII", "8", "factor VIII", "factor 8"], "Hemophilia B (Christmas disease) is factor IX deficiency."],
+  ["Coagulation", "Hemophilia B, also called Christmas disease, is a deficiency of factor ____.", ["IX", "9", "factor IX", "factor 9"], "Hemophilia A is factor VIII deficiency."],
+  ["Coagulation", "Thrombocytopenia is a platelet count below ____ /μL.", ["150,000", "150000", "150 000"], "Spontaneous bleeding becomes a risk below 20,000/μL."],
+  ["Coagulation", "TTP is usually caused by a deficiency of the plasma enzyme ____.", ["ADAMTS13", "ADAMTS 13", "ADAMTS-13"], "Without it, very large vWF multimers drive platelet clumping."],
+  ["Coagulation", "HIT typically appears ____ to 10 days after starting heparin.", ["5", "five"], "Suspect HIT if platelets fall by more than 50%."],
+  ["Coagulation", "The most common congenital bleeding disorder is von ____ disease.", ["Willebrand"], "It involves a deficiency of the von Willebrand protein."],
+  ["Heart Failure", "A normal ejection fraction is ____% to 60%.", ["55"], "Systolic HF usually has an EF below 45%."],
+  ["Heart Failure", "BNP is released from the ____ in response to increased blood volume.", ["ventricles", "ventricle", "cardiac ventricles"], "ANP comes from the atria."],
+  ["Coronary Artery Disease", "The earliest lesion of atherosclerosis is the fatty ____.", ["streak", "streaks", "fatty streak"], "Fatty streaks can be seen by age 15."],
+  ["Coronary Artery Disease", "C-reactive protein is produced by the ____.", ["liver"], "CRP is a nonspecific marker of inflammation."],
+  ["Leukopenia", "Neutropenia is an absolute neutrophil count below ____ cells/μL.", ["1000", "1,000"], "Below 500 is severe neutropenia."],
+  ["Leukopenia", "Severe neutropenia is an ANC below ____ cells/μL.", ["500"], "Infection risk rises as the count falls and the longer it lasts."],
+  ["Leukopenia", "The lowest point of blood counts after chemotherapy is called the ____.", ["nadir"], "Nadir is when infection and bleeding risk are highest."],
+  ["Leukopenia", "Lymphopenia is a lymphocyte count below ____ /mm³.", ["1500", "1,500"], "Causes include radiation and long-term corticosteroids."],
+  ["Leukopenia", "Polycythemia vera is an increase in the number of ____ blood cells.", ["red", "RBC", "RBCs", "red blood cells", "erythrocytes"], "It belongs to the myeloproliferative disorders."],
+  ["Red Blood Cells", "The normal life span of a red blood cell is ____ days.", ["120"], "Production and destruction are normally in balance."],
+  ["Red Blood Cells", "Oral iron is best absorbed when taken ____ hour before meals.", ["1", "one", "an"], "Iron is best absorbed on an empty stomach."],
+  ["Cardiovascular Overview", "The heart's electrical impulse normally starts in the ____ node.", ["SA", "sinoatrial", "sino-atrial", "SA node", "sinoatrial node"], "Then the AV node, bundle of His, bundle branches and Purkinje fibres."],
+  ["Cardiovascular Overview", "S1 is caused by closure of the mitral and ____ valves.", ["tricuspid"], "S2 is closure of the aortic and pulmonic valves."],
+  ["Cardiovascular Overview", "The volume of blood in the ventricles at the end of diastole is called ____.", ["preload"], "Afterload is the resistance the LV pumps against."],
+  ["Cardiovascular Overview", "The resistance the left ventricle must pump against is called ____.", ["afterload"], "Preload is the end-diastolic volume."],
+  ["Cardiovascular Overview", "Normal capillary refill is less than ____ seconds.", ["2", "two"], "Longer refill suggests poor perfusion."],
+  ["Cardiovascular Overview", "In 90% of people the AV node is supplied by the right ____ artery.", ["coronary"], "RCA blockage often causes conduction defects."],
+  ["Cardiomyopathy", "The most common type of cardiomyopathy is ____ cardiomyopathy.", ["dilated"], "It often follows infectious myocarditis."],
+  ["Cardiomyopathy", "The least common type of cardiomyopathy is ____ cardiomyopathy.", ["restrictive"], "It impairs diastolic filling."],
+  ["Arterial Disorders", "Cramping leg pain with exercise that is relieved by rest is called intermittent ____.", ["claudication"], "It is the hallmark symptom of peripheral arterial disease."],
+  ["Hypertension", "Hypertension is often called the silent ____.", ["killer"], "It is usually symptom-free until organs are damaged."],
+  ["Hypertension", "Primary hypertension accounts for 90% to ____% of all cases.", ["95"], "Secondary hypertension accounts for the other 5–10%."],
+  ["Hypertension", "Thiazide diuretics act on the distal ____ tubule.", ["convoluted"], "Loop diuretics act on the loop of Henle."],
+  ["Valvular Disorders", "Most adult mitral stenosis is caused by ____ heart disease.", ["rheumatic"], "It gives the valve a 'fish mouth' shape."],
+  ["Valvular Disorders", "A water-hammer pulse is a sign of aortic ____.", ["regurgitation", "insufficiency"], "A strong, quick beat that collapses immediately."],
+  ["Hematology Assessment", "The physical assessment should include careful attention to the skin, oral cavity, lymph nodes and ____.", ["spleen"], "These are the key areas for a hematologic physical exam."],
+  ["Neoplastic Disorders", "The most common leukemia in children is acute ____ leukemia.", ["lymphocytic", "lymphoblastic"], "ALL affects boys more often than girls."],
+];
+
+// Short answer, self-marked: [topic, question, key points to tick, explanation]
+const S = [
+  ["Valvular Disorders", "Name the classic triad of symptoms in aortic stenosis.", ["Angina", "Syncope", "Exertional dyspnea"], "These reflect left ventricular failure."],
+  ["Intro to Med-Surg", "List the five phases of the nursing process, in order.", ["Assessment", "Diagnosis", "Planning", "Implementation", "Evaluation"], "The order matters: each phase builds on the one before."],
+  ["Heart Failure", "Name the four main compensatory mechanisms in heart failure.", ["Sympathetic nervous system activation", "Neurohormonal response (RAAS)", "Ventricular dilation", "Ventricular hypertrophy"], "They help at first, but over time they increase the heart's workload."],
+  ["Red Blood Cells", "What would you teach a patient starting oral iron?", ["Take it about an hour before meals (empty stomach)", "Don't take it with antacids or dairy", "Take liquid iron through a straw and rinse the mouth", "Stools may turn dark green or black", "Keep taking it as prescribed even after feeling better"], "GI side effects like constipation and nausea are common; counselling helps patients stick with it."],
+  ["Coronary Artery Disease", "Name the three stages in the development of an atherosclerotic lesion.", ["Fatty streak", "Fibrous plaque", "Complicated lesion"], "The complicated lesion is the most dangerous, since it can rupture and form a thrombus."],
+  ["Neoplastic Disorders", "Name the four major types of leukemia.", ["Acute lymphocytic leukemia (ALL)", "Acute myelogenous leukemia (AML)", "Chronic myelogenous leukemia (CML)", "Chronic lymphocytic leukemia (CLL)"], "They come from combining acute/chronic with lymphoid/myeloid."],
+  ["Hypertension", "Which target organs does hypertension damage?", ["Heart", "Brain", "Peripheral vessels", "Kidneys", "Eyes (retina)"], "These are the main target organ diseases of hypertension."],
+  ["Coronary Artery Disease", "What does PQRST stand for in assessing angina?", ["Precipitating events", "Quality of pain", "Radiation of pain", "Severity of pain", "Timing"], "It gives a structured description of chest pain."],
+  ["Coagulation", "Describe the management of heparin-induced thrombocytopenia.", ["Stop heparin immediately", "Start a direct thrombin inhibitor (or fondaparinux)", "Start warfarin only once platelets reach 150,000/μL"], "Severe clotting may also need plasmapheresis, thrombolytics or surgery."],
+  ["Cardiomyopathy", "Name the four properties of cardiac muscle.", ["Excitability", "Automaticity (rhythmicity)", "Conductivity", "Contractility"], "Together they let the heart generate and spread its own impulses and contract."],
+  ["Leukopenia", "List the key nursing measures for a patient with neutropenia.", ["Monitor for signs of infection and early sepsis", "Take cultures to identify organisms", "Give IV broad-spectrum antibiotics as ordered", "Strict hand washing and a protective environment", "Separate from infected patients"], "Fever in neutropenia is assumed to be infection."],
+  ["Hypertension", "List the lifestyle changes recommended for hypertension.", ["Weight reduction", "DASH diet", "Less dietary sodium", "Moderate alcohol", "Regular physical activity", "Avoid tobacco", "Manage stress and psychosocial factors"], "Lifestyle changes lower BP and overall cardiovascular risk."],
+  ["Cardiomyopathy", "Name the four main characteristics of hypertrophic cardiomyopathy.", ["Massive ventricular hypertrophy", "Rapid, forceful LV contraction", "Impaired relaxation (diastole)", "Obstruction to aortic outflow"], "Outflow obstruction isn't present in every patient."],
+  ["Coagulation", "What are the typical lab results in hemophilia?", ["PT normal", "PTT prolonged", "Platelet count normal", "Bleeding time normal (prolonged in von Willebrand disease)"], "Factor assays confirm which factor is low."],
+  ["Hematology Assessment", "What should a health history for a suspected blood disorder include?", ["Ethnicity and family history", "Nutritional history", "Prescription, over-the-counter drugs and herbal supplements", "Onset, severity and contributing factors of each symptom", "Effect on functional ability, distress and coping"], "Several blood disorders come from nutritional deficiencies or from certain herbs or medications."],
+  ["Neoplastic Disorders", "Name the three stages of chemotherapy for leukemia.", ["Induction", "Post-induction (consolidation / intensification)", "Maintenance"], "Induction aims for remission; the later stages keep leukemic cells away."],
+];
+
+const ITEMS = [
+  ...Q.map(([topic, text, right, wrong, why]) => ({ type: "mc", topic, text, right, wrong, why })),
+  ...F.map(([topic, text, answers, why]) => ({ type: "fill", topic, text, answers, right: answers[0], why })),
+  ...S.map(([topic, text, points, why]) => ({ type: "short", topic, text, points, why })),
+];
+console.assert(ITEMS.every(q => SRC[q.topic]), "every question needs a source deck");
+
+// Typed answers: ignore case, spaces and punctuation; forgive a small typo in words, never in numbers
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+function dist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, r) => [r]);
+  for (let c = 1; c <= b.length; c++) d[0][c] = c;
+  for (let r = 1; r <= a.length; r++) for (let c = 1; c <= b.length; c++)
+    d[r][c] = Math.min(d[r - 1][c] + 1, d[r][c - 1] + 1, d[r - 1][c - 1] + (a[r - 1] !== b[c - 1]));
+  return d[a.length][b.length];
+}
+function isRight(typed, answers) {
+  const t = norm(typed);
+  return !!t && answers.some(a => {
+    a = norm(a);
+    if (t === a) return true;
+    if (/\d/.test(a) || a.length < 5) return false;
+    return dist(t, a) <= (a.length >= 9 ? 2 : 1);
+  });
+}
+console.assert(isRight("Factor VIII", ["VIII", "factor VIII"]) && isRight("claudicaton", ["claudication"]) && isRight("150,000", ["150000"])
+  && !isRight("15000", ["150,000"]) && !isRight("AV", ["SA"]) && !isRight("  ", ["x"]) && !isRight("dilation", ["dilated", "ventricles"]), "typed-answer marking self-check");
+
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const topics = [...new Set(Q.map(q => q[0]))];
-let picked = new Set(topics), count = 10, deck = [], i = 0, score = 0, misses = [], answered = false;
+const topics = [...new Set(ITEMS.map(q => q.topic))];
+const TYPES = { mix: "Mix", mc: "Multiple choice", fill: "Fill in the blank", short: "Short answer" };
+let picked = new Set(topics), type = "mix", count = 10, deck = [], i = 0, score = 0, misses = [], answered = false;
+const pool = () => ITEMS.filter(q => picked.has(q.topic) && (type === "mix" || q.type === type));
+const fmt = n => +n.toFixed(1);
 
 function chip(label, on, onClick) {
   const b = document.createElement("button");
@@ -299,83 +405,146 @@ function drawStart() {
   const t = $("topics"); t.innerHTML = "";
   t.append(chip("All", picked.size === topics.length, () => { picked = picked.size === topics.length ? new Set() : new Set(topics); drawStart(); }));
   topics.forEach(name => t.append(chip(name, picked.has(name), () => { picked.has(name) ? picked.delete(name) : picked.add(name); drawStart(); })));
+  const ty = $("types"); ty.innerHTML = "";
+  Object.entries(TYPES).forEach(([k, label]) => ty.append(chip(label, type === k, () => { type = k; drawStart(); })));
   const c = $("counts"); c.innerHTML = "";
   [10, 25, 50, "All"].forEach(n => c.append(chip(n, count === n, () => { count = n; drawStart(); })));
-  $("go").disabled = picked.size === 0;
-  $("go").style.opacity = picked.size ? 1 : .4;
+  const n = pool().length;
+  $("avail").textContent = n ? `${n} questions match your choices.` : "No questions match. Pick more topics or another type.";
+  $("go").disabled = !n;
+  $("go").style.opacity = n ? 1 : .4;
 }
 function show(id) { ["start", "play", "done"].forEach(s => $(s).hidden = s !== id); }
 
 function begin() {
-  const pool = shuffle(Q.filter(q => picked.has(q[0])));
-  deck = count === "All" ? pool : pool.slice(0, count);
+  const p = shuffle(pool());
+  deck = count === "All" ? p : p.slice(0, count);
+  if (!deck.length) return;
   i = 0; score = 0; misses = [];
   show("play"); ask();
 }
 function ask() {
-  const [topic, text, right, wrong] = deck[i];
+  const q = deck[i];
   answered = false;
   $("qnum").textContent = `Question ${i + 1} of ${deck.length}`;
-  $("live").textContent = `Score ${score}`;
+  $("live").textContent = `Score ${fmt(score)}`;
   $("prog").style.width = (i / deck.length * 100) + "%";
-  $("qtopic").textContent = topic;
-  $("qtext").textContent = text;
-  $("qsrc").textContent = SRC[topic] + " lecture slides";
+  $("qtopic").textContent = q.topic + " · " + TYPES[q.type];
+  $("qtext").textContent = q.text;
+  $("qsrc").textContent = SRC[q.topic] + " lecture slides";
   $("why").hidden = $("next").hidden = true;
   const box = $("opts"); box.innerHTML = "";
-  shuffle([right, ...wrong]).forEach((opt, k) => {
-    const b = document.createElement("button");
-    b.className = "opt"; b.innerHTML = `<b>${k + 1}</b><span></span>`;
-    b.querySelector("span").textContent = opt;
-    b.onclick = () => pick(b, opt);
-    box.append(b);
-  });
-  box.firstChild.focus();
+
+  if (q.type === "mc") {
+    shuffle([q.right, ...q.wrong]).forEach((opt, k) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.innerHTML = `<b>${k + 1}</b><span></span>`;
+      b.querySelector("span").textContent = opt;
+      b.onclick = () => pickMC(b, opt);
+      box.append(b);
+    });
+    box.firstChild.focus();
+  } else if (q.type === "fill") {
+    box.innerHTML = `<label class="hint" for="ans">Type your answer. Small spelling slips are OK; numbers must be exact.</label>
+      <input class="ans" id="ans" autocomplete="off" spellcheck="false">
+      <button class="btn small" id="check">Check answer</button>`;
+    $("check").onclick = checkFill;
+    $("ans").onkeydown = e => { if (e.key === "Enter") checkFill(); };
+    $("ans").focus();
+  } else {
+    box.innerHTML = `<label class="hint" for="ans">Write your answer, then compare it with the key points and tick the ones you got.</label>
+      <textarea class="ans" id="ans" rows="4"></textarea>
+      <button class="btn small" id="check">Show key points</button>`;
+    $("check").onclick = showPoints;
+    $("ans").focus();
+  }
 }
-function pick(btn, opt) {
-  if (answered) return;
+// points: 0..1 earned for this question; note: what to show in the review if not full marks
+function reveal(points, head, note) {
   answered = true;
-  const [, text, right, , why] = deck[i];
-  const ok = opt === right;
-  if (ok) score++; else misses.push(deck[i]);
-  [...$("opts").children].forEach(b => {
-    b.disabled = true;
-    if (b.querySelector("span").textContent === right) b.classList.add("good");
-  });
-  if (!ok) btn.classList.add("bad");
-  $("why").innerHTML = `<strong class="${ok ? "ok" : "no"}">${ok ? "Correct!" : "Not quite."}</strong> `;
-  $("why").append(why);
+  score += points;
+  if (points < 1) misses.push({ q: deck[i], note });
+  const ok = points === 1;
+  $("why").innerHTML = `<strong class="${ok ? "ok" : "no"}"></strong> `;
+  $("why").firstChild.textContent = head;
+  $("why").append(deck[i].why);
   $("why").hidden = false;
-  $("live").textContent = `Score ${score}`;
+  $("live").textContent = `Score ${fmt(score)}`;
   $("next").textContent = i + 1 < deck.length ? "Next →" : "See results →";
   $("next").hidden = false; $("next").focus();
+}
+function pickMC(btn, opt) {
+  if (answered) return;
+  const q = deck[i], ok = opt === q.right;
+  [...$("opts").children].forEach(b => {
+    b.disabled = true;
+    if (b.querySelector("span").textContent === q.right) b.classList.add("good");
+  });
+  if (!ok) btn.classList.add("bad");
+  reveal(ok ? 1 : 0, ok ? "Correct!" : "Not quite.", "✓ " + q.right);
+}
+function checkFill() {
+  const q = deck[i], input = $("ans");
+  if (answered) return;
+  if (!input.value.trim()) return input.focus();
+  const ok = isRight(input.value, q.answers);
+  input.disabled = true; input.classList.add(ok ? "good" : "bad");
+  $("check").remove();
+  reveal(ok ? 1 : 0, ok ? `Correct! (${q.right})` : `Not quite. The answer is: ${q.right}.`, "✓ " + q.right);
+}
+function showPoints() {
+  const q = deck[i];
+  $("ans").disabled = true;
+  $("check").remove();
+  const list = document.createElement("div");
+  list.className = "pts";
+  list.innerHTML = `<div class="hint">Key points: tick each one your answer included.</div>`;
+  q.points.forEach(p => {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="checkbox"><span></span>`;
+    l.querySelector("span").textContent = p;
+    list.append(l);
+  });
+  const done = document.createElement("button");
+  done.className = "btn small"; done.textContent = "Mark my answer";
+  done.onclick = () => {
+    const boxes = [...list.querySelectorAll("input")];
+    const got = boxes.filter(b => b.checked).length;
+    boxes.forEach(b => { b.disabled = true; b.parentElement.classList.add(b.checked ? "good" : "bad"); });
+    done.remove();
+    const missed = q.points.filter((_, k) => !boxes[k].checked);
+    reveal(got / q.points.length, `You got ${got} of ${q.points.length} key points.`, "Missed: " + missed.join(", "));
+  };
+  list.append(done);
+  $("opts").append(list);
+  list.querySelector("input").focus();
 }
 function next() {
   if (++i < deck.length) return ask();
   const pct = Math.round(score / deck.length * 100);
   $("ring").style.setProperty("--p", pct);
   $("pct").textContent = pct + "%";
-  $("summary").textContent = `You got ${score} of ${deck.length} right. ` + (pct >= 80 ? "Excellent work! 🌊" : pct >= 60 ? "Good. Review the misses below." : "Keep at it. Review the misses below.");
+  $("summary").textContent = `You scored ${fmt(score)} out of ${deck.length}. ` + (pct >= 80 ? "Excellent work! 🌊" : pct >= 60 ? "Good. Review the misses below." : "Keep at it. Review the misses below.");
   const r = $("review"); r.innerHTML = "";
-  misses.forEach(([topic, text, right]) => {
+  misses.forEach(({ q, note }) => {
     const d = document.createElement("div");
     d.innerHTML = `<span class="topic"></span><br>`;
-    d.querySelector(".topic").textContent = topic;
-    d.append(text, document.createElement("br"));
-    const em = document.createElement("em"); em.textContent = "✓ " + right; d.append(em);
+    d.querySelector(".topic").textContent = q.topic;
+    d.append(q.text, document.createElement("br"));
+    const em = document.createElement("em"); em.textContent = note; d.append(em);
     r.append(d);
   });
   show("done");
 }
 
-$("go").onclick = () => picked.size && begin();
+$("go").onclick = begin;
 $("next").onclick = next;
 $("again").onclick = begin;
 $("home").onclick = () => { show("start"); drawStart(); };
 document.addEventListener("keydown", e => {
-  if ($("play").hidden) return;
+  if ($("play").hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   const n = parseInt(e.key);
-  if (n >= 1 && n <= 4 && !answered) $("opts").children[n - 1]?.click();
+  if (n >= 1 && n <= 4 && !answered && deck[i].type === "mc") $("opts").children[n - 1]?.click();
   else if (e.key === "Enter" && answered && document.activeElement !== $("next")) next();
 });
 drawStart();
