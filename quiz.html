@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nursing Practice Quiz</title>
+<title>Pharmacology Practice Quiz</title>
 <style>
   :root {
     --deep: #021526; --mid: #06345c; --sea: #0b6e99; --aqua: #38bdf8; --foam: #e0f7ff;
@@ -94,10 +94,8 @@
 <main class="card" id="app" aria-live="polite">
   <!-- start screen -->
   <section id="start">
-    <h1>Nursing <span>Practice Quiz</span></h1>
+    <h1>Pharmacology <span>Practice Quiz</span></h1>
     <p class="sub">Questions drawn from the lecture slides. Pick topics and dive in.</p>
-    <div class="label">Course</div>
-    <div class="chips" id="courses"></div>
     <div class="label">Topics</div>
     <div class="chips" id="topics"></div>
     <div class="label">Question type</div>
@@ -138,253 +136,8 @@
 <script>
 // [topic, question, correct answer, [wrong answers], explanation] — all from the lecture slides
 const Q = [
-  ["Arterial Disorders", "A cramp-type pain in the legs that comes on with exercise and is relieved by rest is called:", "Intermittent claudication", ["Rest pain", "Raynaud's phenomenon", "Venous stasis pain"], "Intermittent claudication happens because diseased arteries can't meet the extra oxygen demand of exercising muscle."],
-  ["Arterial Disorders", "Rubor (reddish-blue colour) appearing when a limb is placed in a dependent position suggests:", "Severe peripheral arterial damage", ["Deep vein thrombosis", "Lymphatic obstruction", "Normal capillary refill"], "Damaged vessels that can't constrict stay dilated, producing rubor within 20 seconds to 2 minutes of dependency."],
-  ["Arterial Disorders", "How should peripheral pulses be palpated?", "Bilaterally and simultaneously, comparing both sides", ["One side at a time, starting distally", "Only on the affected limb", "With the limb elevated above the heart"], "Comparing both sides together checks symmetry in rate, rhythm and quality."],
-  ["Arterial Disorders", "When pulses can't be reliably palpated, the nurse can use:", "A handheld continuous-wave Doppler", ["An ECG", "A pulse oximeter on the toe", "A sphygmomanometer alone"], "The Doppler picks up sound reflected from moving blood cells."],
-  ["Arterial Disorders", "Why does a gradual arterial occlusion carry less risk of sudden tissue death than a sudden one?", "Collateral circulation has time to develop", ["Blood viscosity falls", "Veins take over arterial flow", "Tissue oxygen demand drops to zero"], "Slow occlusion lets collateral vessels form, so tissue can adapt."],
-
-  ["Cardiomyopathy", "Which is the most common type of cardiomyopathy?", "Dilated", ["Hypertrophic", "Restrictive", "Takotsubo"], "Dilated cardiomyopathy is the most common type and often follows infectious myocarditis."],
-  ["Cardiomyopathy", "Takotsubo cardiomyopathy is a transient syndrome that mimics:", "Acute coronary syndrome", ["Pulmonary embolism", "Pericarditis", "Aortic dissection"], "Patients have chest pain, ST elevation and raised enzymes, but angiography shows no significant coronary artery disease."],
-  ["Cardiomyopathy", "The diagnosis of dilated cardiomyopathy is based in most patients on:", "Doppler echocardiography", ["Chest x-ray", "Serum BNP alone", "Exercise stress test"], "Echo is the basis for diagnosis; x-ray, ECG and BNP add supporting information."],
-
-  ["Coronary Artery Disease", "What is the earliest lesion of atherosclerosis?", "Fatty streak", ["Fibrous plaque", "Complicated lesion", "Thrombus"], "Fatty streaks (lipid-filled smooth muscle cells) can be seen in the coronary arteries by age 15."],
-  ["Coronary Artery Disease", "C-reactive protein (CRP) is best described as:", "A nonspecific marker of inflammation made by the liver", ["A specific marker of myocardial necrosis", "A clotting factor", "A type of LDL cholesterol"], "CRP rises with systemic inflammation and chronic elevation is linked to unstable plaques."],
-  ["Coronary Artery Disease", "Which stage of atherosclerotic lesion is the most dangerous?", "Complicated lesion", ["Fatty streak", "Fibrous plaque", "Endothelial injury"], "Plaque instability, ulceration and rupture lead to platelet buildup and thrombus."],
-
-  ["Coagulation", "Thrombocytopenia is a platelet count below:", "150,000/μL", ["400,000/μL", "50,000/μL", "250,000/μL"], "Below 150,000/μL (150 × 10⁹/L) is thrombocytopenia."],
-  ["Coagulation", "In immune thrombocytopenic purpura (ITP), platelets are destroyed because:", "They are coated with antibodies and removed by spleen macrophages", ["The bone marrow stops making them entirely", "Heparin binds to them", "They are used up forming microthrombi"], "ITP is primarily autoimmune; antibody-coated platelets are seen as foreign in the spleen."],
-  ["Coagulation", "Most cases of thrombotic thrombocytopenic purpura (TTP) are caused by a deficiency of:", "ADAMTS13", ["Factor VIII", "Vitamin K", "Antithrombin III"], "Without ADAMTS13, very large von Willebrand factor multimers drive platelet aggregation."],
-  ["Coagulation", "Why is TTP considered a medical emergency?", "Bleeding and clotting occur at the same time", ["It always causes stroke", "Platelet count is always zero", "It is highly contagious"], "Simultaneous bleeding and clotting make TTP an emergency."],
-
-  ["Red Blood Cells", "A microcytic, hypochromic anemia has an MCV of:", "Less than 80 fL", ["80–100 fL", "More than 100 fL", "Exactly 90 fL"], "Small, pale cells (MCV <80 fL, MCH <27 pg). Iron deficiency is the classic cause."],
-  ["Red Blood Cells", "Which is a cause of macrocytic (megaloblastic) anemia?", "Vitamin B12 deficiency", ["Iron deficiency", "Thalassemia", "Lead poisoning"], "B12 and folate deficiency give large cells with MCV >100 fL."],
-  ["Red Blood Cells", "In hemolytic anemia, which lab findings are expected?", "Raised bilirubin and raised reticulocyte count", ["Low bilirubin and low reticulocytes", "Raised ferritin only", "Low erythropoietin"], "Broken-down hemoglobin raises bilirubin; hypoxia drives erythropoietin, which raises reticulocytes."],
-  ["Red Blood Cells", "Anemia from chronic kidney disease is mainly due to:", "Decreased erythropoietin production", ["Iron overload", "Increased RBC destruction in the spleen", "Vitamin B6 deficiency"], "The kidneys make erythropoietin; renal dysfunction lowers it, giving a normocytic anemia."],
-
-  ["Heart Failure", "What is the hallmark of systolic heart failure?", "A decreased left ventricular ejection fraction", ["A normal ejection fraction", "Stiff ventricles that can't fill", "Bradycardia"], "Systolic HF usually means EF below 45%; normal EF is 55–60%."],
-  ["Heart Failure", "Diastolic heart failure is best described as:", "Inability of the ventricles to relax and fill", ["Inability of the ventricles to contract", "Failure of the SA node", "Leaking of the mitral valve"], "It's often called HF with normal EF, with high filling pressures from stiff ventricles."],
-  ["Heart Failure", "The primary risk factors for heart failure are:", "Hypertension and coronary artery disease", ["Asthma and COPD", "Anemia and infection", "Hypothyroidism and obesity"], "Most HF patients have a history of hypertension; CAD is the other primary risk factor."],
-  ["Heart Failure", "A normal ejection fraction is about:", "55% to 60%", ["25% to 30%", "35% to 45%", "80% to 90%"], "Normal EF is 55–60%. Systolic HF is usually below 45% and can be as low as 10%."],
-
-  ["Hypertension", "Hypertension is defined as a persistent BP of:", "SBP ≥140 mm Hg or DBP ≥90 mm Hg", ["SBP ≥120 or DBP ≥80", "SBP ≥160 or DBP ≥100", "SBP ≥130 only"], "SBP 140+ or DBP 90+, or current use of antihypertensives. 120–139 / 80–89 is prehypertension."],
-  ["Hypertension", "Primary (essential) hypertension accounts for what share of cases?", "90% to 95%", ["5% to 10%", "50%", "About 75%"], "Primary hypertension has no identified cause; secondary accounts for the other 5–10%."],
-  ["Hypertension", "What is the hemodynamic hallmark of hypertension?", "Persistently increased systemic vascular resistance", ["Persistently increased heart rate", "Low cardiac output", "Low blood volume"], "Early on CO may rise, but later SVR rises and CO returns to normal."],
-  ["Hypertension", "The principal factor determining vascular resistance is:", "The radius of the small arteries and arterioles", ["Blood viscosity", "Length of the aorta", "Heart rate"], "A small change in arteriole radius causes a major change in SVR."],
-
-  ["Intro to Med-Surg", "Where did Florence Nightingale receive her initial nursing education?", "Deaconess Institute of Kaiserswerth, Germany", ["St. Thomas Hospital, London", "Sisters of Charity, Paris", "Johns Hopkins, USA"], "Kaiserswerth was founded in 1836; she later set up the Nightingale Training School at St. Thomas (1860)."],
-  ["Intro to Med-Surg", "The Academy of Medical-Surgical Nurses (AMSN) was founded in:", "1991", ["1911", "1974", "2000"], "AMSN was founded in 1991 and published its own Scope and Standards in 1996."],
-  ["Intro to Med-Surg", "Medical-surgical nursing focuses on:", "Comprehensive, total care of adults rather than one organ system", ["Care of children only", "A single organ system", "Only patients in theatre"], "It covers adults with known or predicted physiologic alterations, with holistic care."],
-
-  ["Leukopenia", "Neutropenia is defined as an absolute neutrophil count (ANC) below:", "1000 cells/μL", ["4000 cells/μL", "7700 cells/μL", "100 cells/μL"], "ANC <1000 is neutropenia; <500 is severe neutropenia."],
-  ["Leukopenia", "How is the absolute neutrophil count calculated?", "Total WBC count × percentage of neutrophils", ["Total WBC count ÷ platelet count", "Neutrophils + lymphocytes", "Hemoglobin × hematocrit"], "ANC = total WBC × % neutrophils."],
-  ["Leukopenia", "The term 'nadir' in a chemotherapy patient means:", "The lowest point of the blood counts", ["The highest temperature reached", "The last dose of chemotherapy", "The start of remission"], "Nadir is the lowest point of neutrophils (and other cells) after chemotherapy."],
-  ["Leukopenia", "A fever in a neutropenic patient should be:", "Assumed to be caused by infection", ["Ignored unless above 40 °C", "Treated as drug fever", "Assumed to be from dehydration"], "Classic signs of inflammation may be absent, so fever is treated as infection."],
-
-  ["Neoplastic Disorders", "In acute leukemia, leukocyte development is halted at the:", "Blast phase", ["Mature neutrophil phase", "Plasma cell phase", "Reticulocyte phase"], "Acute leukemia gives mostly undifferentiated blasts; chronic leukemia gives mostly mature cells."],
-  ["Neoplastic Disorders", "About what share of acute leukemias in adults is AML?", "80%", ["20%", "50%", "95%"], "AML is about 80% of adult acute leukemias, with peak incidence at age 67."],
-  ["Neoplastic Disorders", "Patients with acute promyelocytic leukemia have a higher risk of:", "Bleeding and DIC", ["Polycythemia", "Hypertension", "Kidney stones"], "They have an underlying coagulopathy and more DIC."],
-
-  ["Cardiovascular Overview", "The electrical impulse of the heart normally starts in the:", "Sinoatrial (SA) node", ["Atrioventricular (AV) node", "Bundle of His", "Purkinje fibres"], "SA node → atria → AV node → bundle of His → bundle branches → Purkinje fibres."],
-  ["Cardiovascular Overview", "Preload is the:", "Volume of blood in the ventricles at the end of diastole", ["Resistance the LV pumps against", "Blood pumped per minute", "Pressure in the aorta during systole"], "Afterload is the resistance the LV pumps against."],
-  ["Cardiovascular Overview", "In 90% of people, the AV node gets its blood supply from the:", "Right coronary artery", ["Left anterior descending artery", "Left circumflex artery", "Coronary sinus"], "That's why RCA blockage often causes serious conduction defects."],
-  ["Cardiovascular Overview", "Blood flow into the coronary arteries happens mainly during:", "Diastole", ["Systole", "Isovolumetric contraction", "Atrial kick only"], "Coronary perfusion happens mainly during diastole."],
-
-  ["Valvular Disorders", "Most cases of adult mitral stenosis are caused by:", "Rheumatic heart disease", ["Myocardial infarction", "Hypertension", "Infective endocarditis"], "Rheumatic endocarditis scars the leaflets, giving the 'fish mouth' valve."],
-  ["Valvular Disorders", "The primary symptom of mitral stenosis is:", "Exertional dyspnea", ["Chest pain at rest", "Syncope", "Leg swelling"], "Exertional dyspnea comes from reduced lung compliance."],
-  ["Valvular Disorders", "An overloaded left atrium in mitral stenosis puts the patient at risk of:", "Atrial fibrillation", ["Ventricular tachycardia", "Heart block", "Aortic dissection"], "AF can lead to stasis, emboli and stroke."],
 
   // --- added set 2 ---
-  ["Arterial Disorders", "The ankle-brachial index (ABI) is the ratio of:", "Ankle systolic pressure to arm systolic pressure", ["Arm diastolic to ankle diastolic pressure", "Heart rate to blood pressure", "Ankle pulse to radial pulse"], "ABI is an objective measure of arterial disease that helps quantify stenosis."],
-  ["Arterial Disorders", "In exercise testing, a patient with true vascular claudication shows:", "A drop in ankle systolic pressure after walking", ["A rise in ankle pressure after walking", "No change in ankle pressure", "A drop in heart rate"], "Normally there is little or no drop; with true claudication the ankle pressure falls."],
-  ["Arterial Disorders", "Atherosclerosis mainly affects which layer and vessels?", "The intima of large and medium-sized arteries", ["The adventitia of veins", "The media of capillaries", "The walls of small arterioles only"], "Arteriosclerosis thickens small arteries and arterioles; atherosclerosis affects the intima of large and medium arteries."],
-  ["Arterial Disorders", "When treating hyperlipidemia to prevent atherosclerosis, the LDL goal is:", "Less than 100 mg/dL", ["Less than 200 mg/dL", "Less than 160 mg/dL", "More than 100 mg/dL"], "The slides give a primary goal of LDL below 100 mg/dL."],
-  ["Arterial Disorders", "Peripheral arterial occlusive disease most often affects the:", "Legs", ["Arms", "Neck", "Abdomen"], "The legs are most often affected, though the arms can be involved."],
-
-  ["Cardiomyopathy", "What is the most common cause of sudden cardiac death in otherwise healthy young people?", "Hypertrophic cardiomyopathy", ["Dilated cardiomyopathy", "Restrictive cardiomyopathy", "Mitral valve prolapse"], "HCM is often diagnosed in young, active, athletic people."],
-  ["Cardiomyopathy", "The primary defect in hypertrophic cardiomyopathy is:", "Diastolic dysfunction from left ventricular stiffness", ["Systolic failure from a thin, dilated ventricle", "Valve regurgitation", "Conduction block"], "The thick, noncompliant ventricle can't relax and fill properly."],
-  ["Cardiomyopathy", "A patient with hypertrophic cardiomyopathy should be taught to avoid:", "Strenuous activity and dehydration", ["All fluids after 6 pm", "Beta-blockers", "Lying flat"], "Anything that raises SVR or lowers filling worsens outflow obstruction."],
-  ["Cardiomyopathy", "Which is the least common type of cardiomyopathy?", "Restrictive", ["Dilated", "Hypertrophic", "Ischemic"], "Restrictive CMP impairs diastolic filling while systolic function stays the same."],
-  ["Cardiomyopathy", "Stimulation of the vagus nerve causes:", "Slower SA node firing and slower AV conduction", ["Faster SA node firing", "Stronger contractions", "Faster AV conduction"], "Vagal (parasympathetic) stimulation slows the heart; sympathetic stimulation speeds it up."],
-  ["Cardiomyopathy", "During depolarization of a cardiac cell:", "Sodium moves rapidly into the cell", ["Potassium moves rapidly into the cell", "Calcium leaves the cell", "The inside becomes more negative"], "Sodium influx makes the inside positive; repolarization restores the resting state."],
-  ["Cardiomyopathy", "The ability of cardiac tissue to produce its own impulses regularly is called:", "Automaticity (rhythmicity)", ["Excitability", "Conductivity", "Contractility"], "The four properties are excitability, automaticity, conductivity and contractility."],
-
-  ["Coronary Artery Disease", "For ischemia from atherosclerosis to occur, the coronary artery is usually narrowed by:", "75% or more", ["10%", "25%", "40%"], "Significant ischemia usually needs about 75% stenosis."],
-  ["Coronary Artery Disease", "Under ischemic conditions, cardiac cells stay viable for about:", "20 minutes", ["2 minutes", "2 hours", "24 hours"], "The myocardium becomes hypoxic within 10 seconds and cells survive about 20 minutes."],
-  ["Coronary Artery Disease", "Pain from chronic stable angina usually lasts:", "5 to 15 minutes", ["Less than 30 seconds", "1 to 2 hours", "Over 12 hours"], "It is relieved by rest or nitroglycerin."],
-  ["Coronary Artery Disease", "Prinzmetal's (variant) angina is caused by:", "Spasm of a coronary artery, usually at rest", ["Heavy exercise only", "A heavy meal", "Valve calcification"], "It is often seen in patients with a history of migraine and is treated with calcium channel blockers and/or nitrates."],
-  ["Coronary Artery Disease", "Chest pain that occurs only while lying down and is relieved by sitting or standing is:", "Angina decubitus", ["Nocturnal angina", "Prinzmetal's angina", "Microvascular angina"], "Nocturnal angina happens only at night, not necessarily when lying down."],
-  ["Coronary Artery Disease", "A complete lipid profile is recommended:", "Every 5 years beginning at age 20", ["Every year from age 50", "Only after a heart attack", "Every 10 years from age 40"], "The slides recommend a full profile every 5 years from age 20."],
-  ["Coronary Artery Disease", "Statins lower lipids by:", "Inhibiting cholesterol synthesis in the liver", ["Binding bile acids in the gut", "Increasing fat excretion in urine", "Blocking platelet aggregation"], "Statins are the most widely used lipid-lowering drugs."],
-  ["Coronary Artery Disease", "The low-dose aspirin recommended for most people at risk for CAD is:", "75 mg", ["325 mg", "500 mg", "1 g"], "Unless contraindicated, for example by a history of GI bleeding."],
-
-  ["Coagulation", "Heparin-induced thrombocytopenia (HIT) typically appears:", "5 to 10 days after starting heparin", ["Within 1 hour", "After 6 months", "Only after heparin is stopped"], "Suspect HIT if platelets fall by more than 50% or below 150,000/μL."],
-  ["Coagulation", "The major clinical problem in HIT is:", "Thrombosis, mostly venous", ["Severe spontaneous bleeding", "Anemia", "Hypertension"], "Platelets rarely drop below 60,000/μL, so bleeding is unusual; DVT and PE are common."],
-  ["Coagulation", "When HIT is recognized, the first step is to:", "Stop heparin", ["Double the heparin dose", "Start warfarin immediately", "Give platelet transfusion"], "Then start a direct thrombin inhibitor. Warfarin waits until platelets reach 150,000/μL."],
-  ["Coagulation", "Spontaneous, life-threatening hemorrhage can occur when platelets drop below:", "20,000/μL", ["150,000/μL", "100,000/μL", "80,000/μL"], "Prolonged bleeding from injury starts below 50,000; spontaneous bleeding below 20,000."],
-  ["Coagulation", "Platelet transfusion in TTP is generally:", "Contraindicated", ["The first-line treatment", "Given daily", "Given before plasma exchange"], "It can create new vWF-platelet complexes and more clotting. Plasma exchange is the main treatment."],
-  ["Coagulation", "Hemophilia A is a deficiency of:", "Factor VIII", ["Factor IX", "Factor X", "Von Willebrand factor only"], "Hemophilia B (Christmas disease) is factor IX deficiency."],
-  ["Coagulation", "Hemophilia is inherited as:", "X-linked recessive", ["Autosomal dominant", "Autosomal recessive", "Mitochondrial"], "Hemophilia is an X-linked recessive disorder."],
-  ["Coagulation", "The most common congenital bleeding disorder is:", "Von Willebrand disease", ["Hemophilia A", "Hemophilia B", "ITP"], "Among hemophilias, hemophilia A is most common (85–90%)."],
-  ["Coagulation", "In hemophilia, which lab result is prolonged?", "Partial thromboplastin time (PTT)", ["Prothrombin time (PT)", "Platelet count", "Thrombin time"], "PT, thrombin time and platelet count are normal; PTT is prolonged."],
-
-  ["Red Blood Cells", "The normal life span of a red blood cell is:", "120 days", ["10 days", "30 days", "1 year"], "Normally RBC production and destruction are in balance."],
-  ["Red Blood Cells", "Oral iron is best absorbed when taken:", "About an hour before meals, on an empty stomach", ["With milk", "With antacids", "Right after a large meal"], "Antacids and dairy greatly reduce absorption."],
-  ["Red Blood Cells", "Liquid iron should be taken:", "Through a straw, then rinse the mouth", ["Mixed with milk", "Held in the mouth for a minute", "Only at bedtime"], "Liquid iron can stain the teeth."],
-  ["Red Blood Cells", "The definitive way to diagnose iron-deficiency anemia is:", "Bone marrow aspiration", ["Chest x-ray", "Urinalysis", "ECG"], "The aspirate is stained for iron, which is low or absent."],
-  ["Red Blood Cells", "Black stools (melena) need a loss of about how much blood from the upper GI tract?", "50 to 75 mL", ["5 mL", "500 mL", "1 litre"], "GI bleeding is often hidden for a long time before it is found."],
-  ["Red Blood Cells", "Thalassemia major occurs in a person who is:", "Homozygous (two thalassemic genes)", ["Heterozygous (one thalassemic gene)", "A carrier with no genes", "Iron deficient"], "Thalassemia is autosomal recessive; heterozygous gives thalassemia minor."],
-  ["Red Blood Cells", "Severe anemia is a hemoglobin level of:", "Less than 6 g/dL", ["10 to 12 g/dL", "6 to 10 g/dL", "More than 14 g/dL"], "Mild is 10–12 g/dL and moderate is 6–10 g/dL."],
-
-  ["Heart Failure", "Which compensatory mechanism is usually triggered first in low cardiac output, but is the least effective?", "Sympathetic nervous system activation", ["Ventricular hypertrophy", "Ventricular dilation", "Natriuretic peptide release"], "Catecholamines raise HR and contractility, but over time increase workload and oxygen demand."],
-  ["Heart Failure", "BNP (b-type natriuretic peptide) is released from the:", "Ventricles", ["Atria", "Kidneys", "Liver"], "ANP comes from the atria, BNP from the ventricles, in response to increased blood volume."],
-  ["Heart Failure", "The most common clinical profile in acute decompensated HF is:", "Warm and wet", ["Dry and warm", "Dry and cold", "Wet and cold"], "Adequate perfusion (warm) with volume overload (wet)."],
-  ["Heart Failure", "The primary cause of right-sided heart failure is:", "Left-sided heart failure", ["Hypothyroidism", "Anemia", "Mitral valve prolapse"], "Pulmonary congestion and pulmonary hypertension eventually strain the right ventricle."],
-  ["Heart Failure", "Frothy, pink-tinged sputum is a sign of:", "Left-sided heart failure", ["Right-sided heart failure", "Hypertension alone", "Anemia"], "Fluid backs up into the lungs, causing pulmonary edema."],
-  ["Heart Failure", "Jugular venous distention, hepatomegaly and dependent edema point to:", "Right-sided heart failure", ["Left-sided heart failure", "Aortic stenosis", "Pulmonary embolism only"], "Backflow into the systemic venous circulation causes these signs."],
-
-  ["Hypertension", "Hypertension is often called the 'silent killer' because:", "It is usually symptom-free until target organ damage occurs", ["It only occurs during sleep", "It never causes complications", "It can't be measured"], "Symptoms often appear only once organs are affected."],
-  ["Hypertension", "According to the slides, the BP goal for most patients on treatment is:", "Less than 140/90 mm Hg", ["Less than 160/100 mm Hg", "Less than 110/70 mm Hg", "Less than 150/95 mm Hg"], "A lower goal of 130/80 may suit high-risk patients (diabetes, kidney disease, tobacco use)."],
-  ["Hypertension", "Losing 10 kg of weight may lower systolic BP by about:", "5 to 20 mm Hg", ["1 to 2 mm Hg", "40 to 50 mm Hg", "It has no effect"], "Weight reduction combines calorie restriction with moderate activity."],
-  ["Hypertension", "Thiazide diuretics such as hydrochlorothiazide act on the:", "Distal convoluted tubule", ["Loop of Henle", "Glomerulus", "Proximal tubule"], "Loop diuretics like furosemide act on the ascending loop of Henle."],
-  ["Hypertension", "Spironolactone is classified as a(n):", "Aldosterone receptor blocker", ["Loop diuretic", "Thiazide diuretic", "ACE inhibitor"], "It blocks aldosterone's sodium-retaining, potassium-excreting effects."],
-  ["Hypertension", "Serum potassium is checked in a new hypertensive patient to detect:", "Hyperaldosteronism", ["Diabetes", "Liver disease", "Anemia"], "Hyperaldosteronism is a cause of secondary hypertension."],
-
-  ["Intro to Med-Surg", "What is the correct order of the nursing process?", "Assessment, diagnosis, planning, implementation, evaluation", ["Diagnosis, assessment, planning, evaluation, implementation", "Planning, assessment, implementation, diagnosis, evaluation", "Assessment, planning, diagnosis, evaluation, implementation"], "The nursing process has five phases in this order."],
-  ["Intro to Med-Surg", "Disinfection is defined as killing:", "All organisms except spores", ["All organisms including spores", "Only bacteria", "Only viruses"], "Sterilization kills all organisms, including spores."],
-  ["Intro to Med-Surg", "In which year did Florence Nightingale set up the Nightingale Training School at St. Thomas Hospital?", "1860", ["1836", "1901", "1911"], "It was the first organized program for training nurses."],
-  ["Intro to Med-Surg", "WHO defines health as:", "Complete physical, mental and social well-being, not merely absence of disease", ["Absence of disease", "Ability to work", "Normal vital signs"], "The slides quote WHO's definition, which also includes spiritual well-being."],
-
-  ["Leukopenia", "Lymphopenia is a lymphocyte count below:", "1500/mm³", ["4000/mm³", "500/mm³", "10,000/mm³"], "Causes include radiation, long-term corticosteroids, uremia and some cancers."],
-  ["Leukopenia", "Up to what share of myelodysplastic syndrome cases progress to AML?", "30%", ["5%", "60%", "90%"], "Unlike AML, MDS cells always show some maturity and progress more slowly."],
-  ["Leukopenia", "The CBC in myelodysplastic syndrome typically shows:", "Macrocytic anemia with low white cells and platelets", ["Microcytic anemia with high platelets", "High red cell count", "Normal results"], "Bone marrow biopsy confirms and classifies MDS."],
-  ["Leukopenia", "Itching that worsens with warm water is typical of:", "Polycythemia vera", ["Iron-deficiency anemia", "Hemophilia", "ITP"], "Severe pruritus is a hard-to-manage complication of myeloproliferative disorders."],
-  ["Leukopenia", "Antibiotics for a neutropenic patient with infection are usually given:", "IV, broad-spectrum", ["Orally, narrow-spectrum", "Only after culture results", "Topically"], "Infection can be rapidly lethal in neutropenia."],
-
-  ["Neoplastic Disorders", "The most common type of leukemia in children is:", "Acute lymphocytic leukemia (ALL)", ["Chronic lymphocytic leukemia (CLL)", "Chronic myelogenous leukemia (CML)", "Acute myelogenous leukemia (AML)"], "Boys are affected more often than girls."],
-  ["Neoplastic Disorders", "The most common leukemia in older adults is:", "Chronic lymphocytic leukemia (CLL)", ["Acute lymphocytic leukemia (ALL)", "Acute promyelocytic leukemia", "Chronic myelogenous leukemia (CML)"], "CLL produces long-lived, functionally inactive mature-looking lymphocytes."],
-  ["Neoplastic Disorders", "Patients with ALL are given prophylactic intrathecal methotrexate because:", "CNS involvement is especially common in ALL", ["It treats anemia", "It prevents bleeding", "It boosts neutrophils"], "Leukemic meningitis is a serious problem in ALL."],
-  ["Neoplastic Disorders", "The goal of induction chemotherapy is to:", "Bring about remission", ["Maintain remission for years", "Treat side effects", "Prepare for surgery"], "It is the aggressive phase; patients may become critically ill from marrow suppression."],
-  ["Neoplastic Disorders", "'B symptoms' include:", "Fever, drenching night sweats and unintended weight loss", ["Bleeding, bruising and back pain", "Bradycardia and bronchospasm", "Blurred vision and headache"], "B symptoms are a classic cluster in lymphoid malignancies."],
-  ["Neoplastic Disorders", "The natural course of chronic myelogenous leukemia (CML) is:", "Chronic phase → accelerated phase → blastic phase", ["Blastic phase → chronic phase", "Acute onset with no chronic phase", "Spontaneous cure"], "Once CML turns blastic it is treated like an acute leukemia."],
-
-  ["Cardiovascular Overview", "The first heart sound (S1) is caused by closure of the:", "Mitral and tricuspid valves", ["Aortic and pulmonic valves", "Aortic valve only", "Pulmonic valve only"], "S2 is closure of the aortic and pulmonic valves."],
-  ["Cardiovascular Overview", "The mitral auscultation area is at the:", "5th ICS, left midclavicular line", ["2nd ICS, right of the sternum", "2nd ICS, left of the sternum", "5th ICS, left sternal border"], "Aortic is 2nd ICS right, pulmonic 2nd ICS left, tricuspid 5th ICS left near the sternum."],
-  ["Cardiovascular Overview", "Normal capillary refill time is:", "Less than 2 seconds", ["3 to 5 seconds", "5 to 10 seconds", "More than 10 seconds"], "It reflects normal peripheral perfusion and cardiac output."],
-  ["Cardiovascular Overview", "When moving from supine to standing, systolic BP should not drop by more than:", "20 mm Hg", ["5 mm Hg", "40 mm Hg", "60 mm Hg"], "Heart rate also should not rise more than 20 beats/min."],
-  ["Cardiovascular Overview", "Why are carotid pulses palpated one at a time?", "To avoid vagal stimulation and dysrhythmias", ["Because they are hard to find", "To save time", "To measure blood pressure"], "Pressing both at once can trigger a vagal response."],
-
-  ["Valvular Disorders", "The classic triad of aortic stenosis is:", "Angina, syncope and exertional dyspnea", ["Fever, rash and joint pain", "Cough, wheeze and sputum", "Headache, nausea and vomiting"], "These reflect left ventricular failure."],
-  ["Valvular Disorders", "A water-hammer pulse is associated with:", "Aortic regurgitation", ["Mitral stenosis", "Aortic stenosis", "Pulmonic stenosis"], "It is a strong, quick beat that collapses immediately."],
-  ["Valvular Disorders", "Why is nitroglycerin used cautiously in aortic stenosis?", "It can drop BP sharply and worsen chest pain", ["It causes bleeding", "It raises heart rate too little", "It is ineffective in all heart disease"], "Patients depend on preload to push blood past the stenotic valve."],
-  ["Valvular Disorders", "Why is valve repair usually preferred over replacement?", "It has a lower operative mortality rate", ["It always restores full valve function", "It never needs follow-up", "It is the only option for the aortic valve"], "All valve surgery is palliative, not curative."],
-  ["Valvular Disorders", "Mitral valve prolapse is usually:", "Benign, with most patients asymptomatic", ["Fatal within a year", "Caused by hypertension", "Treated with emergency surgery"], "About 10% become symptomatic; echocardiography confirms it."],
-  ["Valvular Disorders", "Pulmonic stenosis is almost always:", "Congenital", ["Caused by IV drug use", "Caused by MI", "Caused by hypertension"], "Tricuspid stenosis is linked to rheumatic fever or IV drug use."],
-
-  ["Hematology Assessment", "The physical assessment for a hematologic disorder should pay careful attention to the:", "Skin, oral cavity, lymph nodes and spleen", ["Eyes, ears and nose only", "Reflexes and gait", "Lungs and bowel sounds only"], "Ethnicity, family history, nutrition and medications are also important in the history."],
-  ["Hematology Assessment", "Why are ethnicity and family history useful in a hematologic assessment?", "Many blood disorders are more common in certain ethnic groups", ["They decide the patient's blood type", "They replace the need for a CBC", "They show how fast the patient will recover"], "Inherited and ethnic patterns help point toward a likely diagnosis."],
-  ["Hematology Assessment", "Why ask about herbal supplements and over-the-counter drugs in a hematologic history?", "Some blood conditions are caused by certain herbs or medications", ["Herbs never affect the blood", "Only to check for allergies", "To calculate the drug dose"], "Several conditions come from nutritional deficiencies or from herbs and medications."],
-  ["Hematology Assessment", "Besides the symptoms themselves, the hematologic assessment should also look at:", "The impact on functional ability, distress and coping", ["Only the patient's blood type", "The patient's job title", "Nothing else"], "Careful attention to onset, severity and contributing factors also helps tell causes apart."],
-
-  // --- set 3: rest of the long decks ---
-  ["Arterial Disorders", "In severe arterial insufficiency, rest pain is usually relieved by:", "Placing the limb in a dependent position", ["Elevating the limb", "Lying flat with legs raised", "Applying a heating pad"], "Elevating or lying flat makes it worse; dependency helps blood reach the tissue."],
-  ["Arterial Disorders", "The exercise program recommended for peripheral arterial disease is:", "Walking to the point of pain, three times a week", ["Complete bed rest", "Heavy weight lifting daily", "Swimming only once a month"], "It increases maximal walking time, especially with weight loss and stopping tobacco."],
-  ["Arterial Disorders", "For an occlusion below the inguinal ligament in the superficial femoral artery, the surgery of choice is:", "Femoral-to-popliteal bypass graft", ["Aortic valve replacement", "Carotid endarterectomy", "Amputation"], "Bypass grafts reroute blood around the blockage."],
-  ["Arterial Disorders", "After arterial bypass surgery, the patient should avoid:", "Crossing the legs and keeping the leg dependent for long", ["Moving the toes", "Drinking fluids", "Deep breathing"], "Both increase the risk of graft thrombosis."],
-  ["Arterial Disorders", "An aneurysm that projects from only one side of the vessel is:", "Saccular", ["Fusiform", "Mycotic", "Dissecting"], "A fusiform aneurysm involves the whole arterial segment."],
-  ["Arterial Disorders", "The most common cause of aortic aneurysms is:", "Atherosclerosis", ["Infection", "Pregnancy", "Trauma"], "About 85% of thoracic aortic aneurysms are caused by atherosclerosis."],
-  ["Arterial Disorders", "The most important diagnostic sign of an abdominal aortic aneurysm is:", "A pulsatile mass in the middle and upper abdomen", ["Pain in the calf on walking", "A cold, pale foot", "Bilateral leg edema"], "A systolic bruit may also be heard over the mass."],
-  ["Arterial Disorders", "Surgery is the treatment of choice for an abdominal aortic aneurysm wider than:", "5.5 cm", ["1 cm", "2.5 cm", "10 cm"], "Surgery is also indicated if the aneurysm is enlarging."],
-  ["Arterial Disorders", "Which signs suggest a rupturing abdominal aortic aneurysm?", "Constant, intense back pain with falling BP and hematocrit", ["Itching and a rash", "Rising BP and slow pulse", "Leg cramps on walking"], "Before surgery, nursing assessment is guided by anticipating rupture."],
-  ["Arterial Disorders", "The pain of an aortic dissection is classically described as:", "Sudden, severe, tearing or ripping", ["Dull and gradual over weeks", "Burning and relieved by antacids", "Crampy and relieved by rest"], "It may be mistaken for an MI; BP can differ markedly between the arms."],
-  ["Arterial Disorders", "Which is one of the 'six Ps' of acute arterial embolism?", "Poikilothermia (coldness)", ["Petechiae", "Polyuria", "Pruritus"], "The six Ps: pain, pallor, pulselessness, paresthesia, poikilothermia, paralysis."],
-  ["Arterial Disorders", "Before embolectomy, the affected limb should be:", "Kept level or slightly dependent at room temperature, with no heating or cooling pads", ["Elevated on pillows with a heating pad", "Wrapped tightly in ice", "Massaged every hour"], "Ischemic limbs are easily injured by temperature changes."],
-  ["Arterial Disorders", "During thrombolytic therapy, when a puncture can't be avoided, pressure should be applied:", "At least twice as long as usual", ["For 10 seconds only", "Not at all", "Only if bleeding is seen after an hour"], "Also minimize punctures and avoid IM injections."],
-
-  ["Dysrhythmias", "On ECG paper, one small square horizontally represents:", "0.04 second", ["0.20 second", "1 second", "0.1 second"], "One large square is 0.20 s; 300 large squares make 1 minute."],
-  ["Dysrhythmias", "The normal PR interval is:", "0.12 to 0.20 second", ["Less than 0.04 second", "0.34 to 0.43 second", "More than 0.50 second"], "A prolonged PR suggests a conduction problem, usually at the AV node."],
-  ["Dysrhythmias", "A normal QRS interval is:", "Less than 0.12 second", ["0.12 to 0.20 second", "More than 0.20 second", "0.34 to 0.43 second"], "A wide QRS suggests a bundle branch or ventricular conduction problem."],
-  ["Dysrhythmias", "Normal sinus rhythm has a rate of:", "60 to 100 beats/min", ["40 to 60 beats/min", "20 to 40 beats/min", "100 to 150 beats/min"], "It starts in the SA node and follows the normal conduction pathway."],
-  ["Dysrhythmias", "If the AV node takes over as the pacemaker, its intrinsic rate is:", "40 to 60 beats/min", ["60 to 100 beats/min", "20 to 40 beats/min", "150 to 250 beats/min"], "The His-Purkinje system fires at 20 to 40 beats/min."],
-  ["Dysrhythmias", "In first-degree AV block:", "Every impulse is conducted but the PR interval is over 0.20 s", ["Some P waves are not followed by a QRS", "No atrial impulses reach the ventricles", "The rhythm is chaotic"], "It is usually not serious but can precede higher-degree block."],
-  ["Dysrhythmias", "Mobitz I (Wenckebach) second-degree AV block shows:", "A PR interval that lengthens until a QRS is dropped", ["A constant PR with sudden dropped beats", "No relationship between P waves and QRS", "Sawtooth flutter waves"], "It is usually transient and well tolerated."],
-  ["Dysrhythmias", "Mobitz II second-degree AV block is an indication for:", "A permanent pacemaker", ["No treatment", "Carotid massage", "Digoxin"], "It often progresses to complete heart block and has a poor prognosis."],
-  ["Dysrhythmias", "In third-degree (complete) heart block:", "No atrial impulses are conducted; atria and ventricles beat independently", ["Every impulse is conducted with a long PR", "The PR lengthens progressively", "The ventricles quiver with no rhythm"], "The ventricular rhythm is an escape rhythm."],
-  ["Dysrhythmias", "Regular, sawtooth-shaped waves on the ECG indicate:", "Atrial flutter", ["Atrial fibrillation", "Ventricular fibrillation", "Sinus tachycardia"], "The atrial rate is 200–350; with 2:1 conduction the ventricular rate is about 150."],
-  ["Dysrhythmias", "Atrial fibrillation with a ventricular rate over 100 beats/min is called:", "AF with a rapid (uncontrolled) ventricular response", ["AF with a controlled response", "Atrial flutter", "Sinus tachycardia"], "60–100 beats/min is a controlled ventricular response."],
-  ["Dysrhythmias", "Ventricular tachycardia is defined as:", "Three or more consecutive PVCs", ["Two consecutive PVCs", "Every other beat being a PVC", "A single PVC"], "Two in a row is a couplet; every other beat is bigeminy."],
-  ["Dysrhythmias", "When every other beat is a PVC, the rhythm is called:", "Ventricular bigeminy", ["Ventricular trigeminy", "A couplet", "Ventricular tachycardia"], "Every third beat is trigeminy."],
-  ["Dysrhythmias", "The treatment for ventricular fibrillation is:", "Immediate CPR and defibrillation", ["Carotid sinus massage", "Oral beta-blockers", "Observation"], "VF is lethal; there is no cardiac output."],
-  ["Dysrhythmias", "Pulseless electrical activity (PEA) means:", "Organized electrical activity on the ECG but no pulse", ["No electrical activity at all", "A chaotic, quivering rhythm", "A normal rhythm with a weak pulse"], "Correcting the underlying cause is critical to survival."],
-  ["Dysrhythmias", "Why should asystole always be checked in more than one lead?", "Ventricular fibrillation can look like asystole", ["To measure the PR interval", "It saves battery", "To check the heart rate"], "Fine VF may appear flat in a single lead."],
-  ["Dysrhythmias", "'Prodysrhythmia' means:", "Anti-dysrhythmia drugs causing dysrhythmias", ["A rhythm before a heart attack", "A normal variant in athletes", "A pacemaker malfunction"], "That is why many oral anti-dysrhythmics are started in a monitored setting."],
-  ["Dysrhythmias", "Sinus bradycardia is a heart rate of:", "Less than 60 beats/min from the SA node", ["101 to 200 beats/min", "150 to 250 beats/min", "Exactly 60 to 100 beats/min"], "It can be normal in trained athletes and during sleep."],
-
-  ["Coronary Artery Disease", "Silent ischemia is especially common in patients with:", "Diabetes", ["Asthma", "Anemia", "Hypothyroidism"], "Diabetic neuropathy affects the nerves that carry cardiac pain."],
-  ["Coronary Artery Disease", "Nitroglycerin relieves angina mainly by:", "Dilating veins, which reduces preload", ["Speeding up the heart", "Increasing blood volume", "Constricting coronary arteries"], "In a hypovolemic patient, the drop in preload can cause marked hypotension."],
-  ["Coronary Artery Disease", "Acute coronary syndrome includes:", "Unstable angina, NSTEMI and STEMI", ["Stable angina only", "Heart failure and cardiomyopathy", "Hypertension and stroke"], "ACS follows rupture of a once-stable plaque."],
-  ["Coronary Artery Disease", "Unstable angina is:", "New, at rest or worsening chest pain, and an emergency", ["Predictable pain on exertion", "Pain only when lying down", "Painless ischemia"], "Unlike chronic stable angina, it is unpredictable."],
-  ["Coronary Artery Disease", "What causes 80% to 90% of acute MIs?", "Thrombus formation", ["Coronary spasm", "Anemia", "Valve disease"], "Blood flow distal to the thrombus stops, causing necrosis."],
-  ["Coronary Artery Disease", "A blockage of the right coronary artery usually causes a(n):", "Inferior wall MI", ["Anterior wall MI", "Lateral wall MI only", "No damage"], "LAD blockage causes anterior MI; the circumflex causes lateral/posterior MI."],
-  ["Coronary Artery Disease", "Cardiac troponin levels after an MI:", "Rise in 4–6 hours, peak at 10–24 hours, normal in 10–14 days", ["Rise in 5 minutes and are normal by 1 hour", "Never change", "Only rise after 7 days"], "Troponin is more specific and sensitive than CK-MB."],
-  ["Coronary Artery Disease", "The most common complication after an MI is:", "Dysrhythmias", ["Pericarditis", "Ventricular aneurysm", "Stroke"], "They occur in 80–90% of patients and are the most common cause of death before hospital."],
-  ["Coronary Artery Disease", "Pericarditis after an MI typically appears:", "2 to 3 days later, with pain worse on breathing in", ["Within 5 minutes", "After 1 year", "Only during sleep"], "It can lead to cardiac tamponade."],
-  ["Coronary Artery Disease", "A new murmur at the apex after an MI suggests:", "Papillary muscle dysfunction", ["Normal healing", "Pericarditis", "Aortic stenosis"], "Rupture causes massive mitral regurgitation."],
-  ["Coronary Artery Disease", "Chest pain not relieved by nitroglycerin in ACS is treated with:", "Morphine sulfate", ["Paracetamol only", "Digoxin", "Furosemide"], "Morphine lowers cardiac workload and oxygen demand."],
-  ["Coronary Artery Disease", "For a confirmed MI, emergent PCI should open the artery within:", "90 minutes of arrival", ["24 hours", "6 hours", "1 week"], "Thrombolytics, if used, are best within the first hour."],
-  ["Coronary Artery Disease", "In ACS, oxygen is given to keep saturation above:", "93%", ["80%", "85%", "100% always"], "Position the patient upright unless contraindicated."],
-  ["Coronary Artery Disease", "The most common way to prevent recurrence of sudden cardiac death is:", "An implantable cardioverter-defibrillator (ICD)", ["Bed rest", "A low-salt diet alone", "Aspirin alone"], "An ICD improves survival compared with drugs alone."],
-
-  ["Coagulation", "DIC is always:", "Caused by an underlying disease or condition", ["An inherited disorder", "Caused by vitamin K excess", "A primary bone marrow cancer"], "Triggers include sepsis, trauma, cancer, shock and abruptio placentae."],
-  ["Coagulation", "Which lab pattern fits DIC?", "Prolonged PT/PTT, low fibrinogen and platelets, high D-dimer", ["Normal PT, high platelets", "Low D-dimer, high fibrinogen", "All results normal"], "Fibrin split products are raised and schistocytes appear on the smear."],
-  ["Coagulation", "Cryoprecipitate is given in DIC when fibrinogen is below:", "100 mg/dL", ["400 mg/dL", "1000 mg/dL", "10 mg/dL"], "It replaces factor VIII and fibrinogen."],
-  ["Coagulation", "When a patient with hemophilia has a joint bleed, the nurse should:", "Rest the joint completely, then start range-of-motion once bleeding stops", ["Exercise the joint hard straight away", "Apply heat", "Give aspirin for pain"], "This prevents crippling deformity from hemarthrosis."],
-  ["Coagulation", "Which pain reliever should a patient with hemophilia avoid?", "Aspirin", ["Acetaminophen", "Codeine", "Cold packs"], "Aspirin affects platelet function and increases bleeding."],
-
-  ["Red Blood Cells", "Pernicious anemia is caused by a lack of:", "Intrinsic factor", ["Iron", "Folic acid", "Erythropoietin"], "Intrinsic factor is needed to absorb vitamin B12 in the ileum."],
-  ["Red Blood Cells", "What finding helps tell folic acid deficiency apart from vitamin B12 deficiency?", "Absence of neurologic problems", ["Large red cells", "A smooth, beefy red tongue", "Fatigue"], "B12 deficiency causes paresthesias, ataxia and confusion; folate deficiency doesn't."],
-  ["Red Blood Cells", "The treatment of choice for vitamin B12 deficiency without intrinsic factor is:", "Parenteral or intranasal cyanocobalamin", ["Eating more red meat", "Oral iron", "Blood transfusion"], "Dietary B12 can't be absorbed without intrinsic factor."],
-  ["Red Blood Cells", "Sickle cell trait is:", "Heterozygous (Hgb AS), usually mild or symptom-free", ["Homozygous (Hgb SS) and the most severe form", "A type of thalassemia", "Caused by iron deficiency"], "Sickle cell anemia is homozygous Hgb SS."],
-  ["Red Blood Cells", "The most common, very painful sickle cell crisis is:", "Vaso-occlusive crisis", ["Aplastic crisis", "Sequestration crisis", "Hemolytic crisis"], "It results from tissue hypoxia and necrosis from blocked blood flow."],
-  ["Red Blood Cells", "Aplastic crisis in sickle cell disease is caused by:", "Human parvovirus infection", ["Dehydration", "High altitude", "Iron overload"], "Hemoglobin falls fast and reticulocytes are absent."],
-  ["Red Blood Cells", "Which opioid is contraindicated in sickle cell crisis?", "Meperidine (pethidine)", ["Morphine", "Hydromorphone", "None of them"], "Its metabolite normeperidine can cause seizures."],
-  ["Red Blood Cells", "Which anti-sickling drug has been shown to be clinically beneficial?", "Hydroxyurea", ["Iron sulfate", "Warfarin", "Vitamin C"], "Stem cell transplant is the only treatment that can cure some patients."],
-  ["Red Blood Cells", "The diagnosis of sickle cell disease is confirmed by:", "Hemoglobin electrophoresis", ["Chest x-ray", "Urinalysis", "Bone marrow biopsy only"], "The sickling test and blood smear support it."],
-  ["Red Blood Cells", "G-6-PD deficiency causes hemolysis when the patient takes:", "Oxidant drugs such as primaquine or sulfonamides", ["Iron supplements", "Vitamin B12", "Paracetamol"], "It is X-linked, so more men are affected."],
-  ["Red Blood Cells", "After sudden acute blood loss, hemoglobin and hematocrit may look normal for:", "2 to 3 days", ["5 minutes", "2 weeks", "2 months"], "Values fall once plasma volume is replaced."],
-  ["Red Blood Cells", "Hereditary hemochromatosis is treated mainly by:", "Removing about 500 mL of blood weekly", ["Iron supplements", "Blood transfusions", "Vitamin C"], "It is an iron overload disorder; chelation may also be used."],
-  ["Red Blood Cells", "In polycythemia vera, phlebotomy aims to bring the hematocrit below:", "45% to 48%", ["20%", "30%", "60%"], "Avoid iron supplements and encourage hydration."],
-  ["Red Blood Cells", "The most serious acute complication of polycythemia vera is:", "Stroke from thrombosis", ["Iron deficiency", "Low blood pressure", "Hypocalcemia"], "Thick blood and high platelets predispose to clotting."],
-  ["Red Blood Cells", "In thalassemia major, which supplement should NOT be given?", "Iron", ["Folic acid", "Zinc", "Vitamin C during chelation"], "Transfusions already cause iron overload; chelators remove it."],
-
-  ["Heart Failure", "Paroxysmal nocturnal dyspnea is caused by:", "Reabsorption of fluid from dependent areas when lying flat", ["Eating late at night", "Low blood sugar", "Cold air"], "The patient wakes feeling suffocated and wants to sit up."],
-  ["Heart Failure", "A sudden weight gain that often signals acute decompensated HF is more than:", "1.4 kg in 2 days", ["5 kg in a month", "0.1 kg in a week", "10 kg in a day"], "Daily weights help catch fluid overload early."],
-  ["Heart Failure", "Why do patients with chronic HF have nocturia?", "Lying down increases renal blood flow and diuresis", ["They drink more at night", "Diuretics only work at night", "The bladder shrinks at night"], "Fluid moves back into circulation and cardiac workload falls at rest."],
-  ["Heart Failure", "In the ACCF/AHA staging, Stage B HF means:", "Structural heart disease but no HF symptoms ever", ["High risk with no structural disease", "Current or past HF symptoms", "Refractory HF at rest"], "Stage A is high risk only; C has symptoms; D is refractory."],
-  ["Heart Failure", "A dyspneic patient with acute HF should be positioned:", "High Fowler's with feet horizontal or dangling", ["Flat with legs raised", "Trendelenburg", "Prone"], "This reduces venous return and improves breathing."],
-  ["Heart Failure", "Normal pulmonary artery wedge pressure (PAWP) is:", "8 to 12 mm Hg", ["0 to 2 mm Hg", "20 to 30 mm Hg", "40 to 50 mm Hg"], "ADHF therapy aims to maximize CO and lower PAWP."],
-  ["Heart Failure", "A common side effect of ACE inhibitors is:", "A dry, persistent cough", ["Hypokalemia", "Weight gain", "Tachycardia"], "Others include hypotension, hyperkalemia and angioedema; ARBs are used if ACEIs aren't tolerated."],
-  ["Heart Failure", "Digoxin works by:", "Increasing contraction strength and slowing heart rate", ["Lowering contraction and raising HR", "Removing fluid through the kidneys", "Dissolving clots"], "The main risk is digitalis toxicity."],
-
-  ["Hypertension", "A hypertensive emergency is BP above about 220/140 mm Hg with:", "Evidence of target organ damage", ["No symptoms at all", "Only a headache", "Normal organs"], "A hypertensive urgency is above 180/110 without target organ damage."],
-  ["Hypertension", "In a hypertensive emergency, the initial goal is to lower MAP by no more than:", "20% to 25%", ["50%", "75%", "5%"], "Lowering too fast can cause stroke, MI or renal failure."],
-  ["Hypertension", "During initial IV antihypertensive therapy, BP and pulse should be checked every:", "2 to 3 minutes", ["Hour", "4 hours", "Shift"], "IV drugs act within seconds to minutes."],
-  ["Hypertension", "Losartan belongs to which drug class?", "Angiotensin II receptor blockers (ARBs)", ["ACE inhibitors", "Beta-blockers", "Calcium channel blockers"], "Captopril and enalapril are ACE inhibitors."],
-  ["Hypertension", "Clonidine lowers BP by:", "Reducing sympathetic outflow from the CNS", ["Blocking calcium channels", "Increasing urine output", "Blocking angiotensin II receptors"], "It is a central-acting alpha-adrenergic antagonist."],
-  ["Hypertension", "In aortic dissection, systolic BP should be lowered as soon as possible to:", "100 to 120 mm Hg", ["160 mm Hg", "140 to 150 mm Hg", "It should not be lowered"], "This is the exception to the slow-lowering rule."],
-  ["Hypertension", "Which drug is used IV for hypertensive emergencies?", "Sodium nitroprusside", ["Oral amlodipine", "Hydrochlorothiazide tablets", "Spironolactone"], "Labetalol, enalapril and clevidipine can also be given IV."],
-
-  ["Neoplastic Disorders", "Reed-Sternberg cells in a lymph node biopsy indicate:", "Hodgkin's lymphoma", ["Non-Hodgkin's lymphoma", "Multiple myeloma", "CLL"], "They are the main diagnostic feature."],
-  ["Neoplastic Disorders", "Hodgkin's lymphoma most often starts in the:", "Cervical lymph nodes", ["Spleen", "Bone marrow", "Brain"], "About 70% start in the cervical nodes, then spread along nearby lymphatics."],
-  ["Neoplastic Disorders", "Hodgkin's lymphoma has a bimodal age pattern, peaking at:", "15–35 years and over 50 years", ["Under 5 years only", "40–45 years only", "Over 80 years only"], "It is twice as common in adult men as women."],
-  ["Neoplastic Disorders", "The standard chemotherapy regimen for Hodgkin's lymphoma is:", "ABVD", ["CHOP only", "Rituximab alone", "Methotrexate alone"], "ABVD: Adriamycin, Bleomycin, Vinblastine, Dacarbazine."],
-  ["Neoplastic Disorders", "Rituximab, used in non-Hodgkin's lymphoma, targets:", "CD20 on B cells", ["CD4 on T cells", "Red blood cells", "Platelets"], "It causes lysis and death of the bound cells."],
-  ["Neoplastic Disorders", "In non-Hodgkin's lymphoma, which type is more likely to be cured?", "Aggressive (high-grade)", ["Indolent (low-grade)", "Both equally", "Neither can respond to treatment"], "Indolent lymphomas have a long course but are hard to treat effectively."],
-  ["Neoplastic Disorders", "Multiple myeloma is a malignancy of:", "Plasma cells", ["Red blood cells", "Platelets", "T lymphocytes"], "Plasma cells are the most mature form of B lymphocyte."],
-  ["Neoplastic Disorders", "Bence-Jones proteins in the urine are found in:", "Multiple myeloma", ["Hodgkin's lymphoma", "Iron-deficiency anemia", "DIC"], "They are the light chains of the M protein."],
-  ["Neoplastic Disorders", "The classic presenting symptom of multiple myeloma is:", "Bone pain in the pelvis, spine or ribs", ["Painless neck lump", "Itching after a bath", "Nosebleeds"], "Bone destruction can cause pathologic fractures and hypercalcemia."],
-  ["Neoplastic Disorders", "To limit hypercalcemia and kidney damage in multiple myeloma, fluids are given to reach a urine output of:", "1.5 to 2 L/day", ["200 mL/day", "500 mL/day", "6 L/day"], "Weight bearing also helps bones reabsorb calcium."],
-  ["Neoplastic Disorders", "Bisphosphonates are used in multiple myeloma to:", "Inhibit bone breakdown and treat hypercalcemia and bone pain", ["Kill plasma cells directly", "Raise platelet counts", "Prevent infection"], "Examples are pamidronate and etidronate."],
 
   // --- pharmacology ---
   ["Anthelmintics", "Praziquantel acts by:", "Paralysing both adult worms and larvae", ["Blocking glucose uptake", "Killing only eggs", "Depolarising the host's muscle"], "It often cures with a single dose; side effects include nausea, headache, dizziness and drowsiness."],
@@ -633,24 +386,8 @@ const Q = [
   ["Pharmacodynamics", "A quantal dose-response curve shows:", "The percentage of a population responding (all-or-none) at each dose", ["A continuous effect in one subject", "Drug clearance", "Plasma half-life"], "It gives ED50, TD50 and LD50."],
 ];
 
-const PHARM = new Set(["Intro to Pharmacology", "Pharmacokinetics", "Pharmacodynamics", "Drug Development", "Beta-lactams", "Non-beta-lactams", "Fluoroquinolones", "Antivirals & Antifungals", "Antimalarials", "Antiprotozoals", "Anthelmintics", "Schistosomiasis"]);
-
 // which lecture deck each topic comes from (shown under every question)
 const SRC = {
-  "Arterial Disorders": "Arterial Disorders (Disorders of Peripheral Circulation)",
-  "Cardiomyopathy": "Cardiomyopathy & Dysrhythmias",
-  "Coronary Artery Disease": "Coronary Artery Disease",
-  "Coagulation": "Disorders of Coagulation",
-  "Red Blood Cells": "Disorders of the Red Blood Cells",
-  "Heart Failure": "Heart Failure",
-  "Hypertension": "Hypertension",
-  "Intro to Med-Surg": "Introduction to Medical-Surgical Nursing",
-  "Leukopenia": "Leukopenia & Myelodysplastic Syndrome",
-  "Neoplastic Disorders": "Neoplastic Disorders",
-  "Cardiovascular Overview": "Overview of the Cardiovascular System",
-  "Valvular Disorders": "Valvular Disorders",
-  "Dysrhythmias": "Cardiomyopathy & Dysrhythmias",
-  "Hematology Assessment": "Assessment of Hematologic Function & Treatment Modalities",
   "Intro to Pharmacology": "WK 1 Notes: Introduction to Pharmacology",
   "Pharmacokinetics": "WK 2 Notes: Principles of Pharmacokinetics",
   "Pharmacodynamics": "WK 3 Notes: Principles of Pharmacodynamics",
@@ -668,62 +405,6 @@ console.assert(Q.every(q => SRC[q[0]] && q[3].length === 3 && !q[3].includes(q[2
 
 // Fill in the blank: [topic, sentence with ____, accepted answers (first one is shown as the answer), explanation]
 const F = [
-  ["Coagulation", "Hemophilia A is a deficiency of clotting factor ____.", ["VIII", "8", "factor VIII", "factor 8"], "Hemophilia B (Christmas disease) is factor IX deficiency."],
-  ["Coagulation", "Hemophilia B, also called Christmas disease, is a deficiency of factor ____.", ["IX", "9", "factor IX", "factor 9"], "Hemophilia A is factor VIII deficiency."],
-  ["Coagulation", "Thrombocytopenia is a platelet count below ____ /μL.", ["150,000", "150000", "150 000"], "Spontaneous bleeding becomes a risk below 20,000/μL."],
-  ["Coagulation", "TTP is usually caused by a deficiency of the plasma enzyme ____.", ["ADAMTS13", "ADAMTS 13", "ADAMTS-13"], "Without it, very large vWF multimers drive platelet clumping."],
-  ["Coagulation", "HIT typically appears ____ to 10 days after starting heparin.", ["5", "five"], "Suspect HIT if platelets fall by more than 50%."],
-  ["Coagulation", "The most common congenital bleeding disorder is von ____ disease.", ["Willebrand"], "It involves a deficiency of the von Willebrand protein."],
-  ["Heart Failure", "A normal ejection fraction is ____% to 60%.", ["55"], "Systolic HF usually has an EF below 45%."],
-  ["Heart Failure", "BNP is released from the ____ in response to increased blood volume.", ["ventricles", "ventricle", "cardiac ventricles"], "ANP comes from the atria."],
-  ["Coronary Artery Disease", "The earliest lesion of atherosclerosis is the fatty ____.", ["streak", "streaks", "fatty streak"], "Fatty streaks can be seen by age 15."],
-  ["Coronary Artery Disease", "C-reactive protein is produced by the ____.", ["liver"], "CRP is a nonspecific marker of inflammation."],
-  ["Leukopenia", "Neutropenia is an absolute neutrophil count below ____ cells/μL.", ["1000", "1,000"], "Below 500 is severe neutropenia."],
-  ["Leukopenia", "Severe neutropenia is an ANC below ____ cells/μL.", ["500"], "Infection risk rises as the count falls and the longer it lasts."],
-  ["Leukopenia", "The lowest point of blood counts after chemotherapy is called the ____.", ["nadir"], "Nadir is when infection and bleeding risk are highest."],
-  ["Leukopenia", "Lymphopenia is a lymphocyte count below ____ /mm³.", ["1500", "1,500"], "Causes include radiation and long-term corticosteroids."],
-  ["Leukopenia", "Polycythemia vera is an increase in the number of ____ blood cells.", ["red", "RBC", "RBCs", "red blood cells", "erythrocytes"], "It belongs to the myeloproliferative disorders."],
-  ["Red Blood Cells", "The normal life span of a red blood cell is ____ days.", ["120"], "Production and destruction are normally in balance."],
-  ["Red Blood Cells", "Oral iron is best absorbed when taken ____ hour before meals.", ["1", "one", "an"], "Iron is best absorbed on an empty stomach."],
-  ["Cardiovascular Overview", "The heart's electrical impulse normally starts in the ____ node.", ["SA", "sinoatrial", "sino-atrial", "SA node", "sinoatrial node"], "Then the AV node, bundle of His, bundle branches and Purkinje fibres."],
-  ["Cardiovascular Overview", "S1 is caused by closure of the mitral and ____ valves.", ["tricuspid"], "S2 is closure of the aortic and pulmonic valves."],
-  ["Cardiovascular Overview", "The volume of blood in the ventricles at the end of diastole is called ____.", ["preload"], "Afterload is the resistance the LV pumps against."],
-  ["Cardiovascular Overview", "The resistance the left ventricle must pump against is called ____.", ["afterload"], "Preload is the end-diastolic volume."],
-  ["Cardiovascular Overview", "Normal capillary refill is less than ____ seconds.", ["2", "two"], "Longer refill suggests poor perfusion."],
-  ["Cardiovascular Overview", "In 90% of people the AV node is supplied by the right ____ artery.", ["coronary"], "RCA blockage often causes conduction defects."],
-  ["Cardiomyopathy", "The most common type of cardiomyopathy is ____ cardiomyopathy.", ["dilated"], "It often follows infectious myocarditis."],
-  ["Cardiomyopathy", "The least common type of cardiomyopathy is ____ cardiomyopathy.", ["restrictive"], "It impairs diastolic filling."],
-  ["Arterial Disorders", "Cramping leg pain with exercise that is relieved by rest is called intermittent ____.", ["claudication"], "It is the hallmark symptom of peripheral arterial disease."],
-  ["Hypertension", "Hypertension is often called the silent ____.", ["killer"], "It is usually symptom-free until organs are damaged."],
-  ["Hypertension", "Primary hypertension accounts for 90% to ____% of all cases.", ["95"], "Secondary hypertension accounts for the other 5–10%."],
-  ["Hypertension", "Thiazide diuretics act on the distal ____ tubule.", ["convoluted"], "Loop diuretics act on the loop of Henle."],
-  ["Valvular Disorders", "Most adult mitral stenosis is caused by ____ heart disease.", ["rheumatic"], "It gives the valve a 'fish mouth' shape."],
-  ["Valvular Disorders", "A water-hammer pulse is a sign of aortic ____.", ["regurgitation", "insufficiency"], "A strong, quick beat that collapses immediately."],
-  ["Hematology Assessment", "The physical assessment should include careful attention to the skin, oral cavity, lymph nodes and ____.", ["spleen"], "These are the key areas for a hematologic physical exam."],
-  ["Neoplastic Disorders", "The most common leukemia in children is acute ____ leukemia.", ["lymphocytic", "lymphoblastic"], "ALL affects boys more often than girls."],
-
-  ["Dysrhythmias", "Ventricular tachycardia is ____ or more consecutive PVCs.", ["3", "three"], "Two in a row is a couplet."],
-  ["Dysrhythmias", "Each small square on ECG paper represents ____ second.", ["0.04"], "A large square is 0.20 s."],
-  ["Dysrhythmias", "Regular sawtooth-shaped waves are typical of atrial ____.", ["flutter"], "Atrial fibrillation shows chaotic waves instead."],
-  ["Dysrhythmias", "Wenckebach block is also called Mobitz type ____.", ["I", "1", "one"], "Mobitz II is the more serious type."],
-  ["Dysrhythmias", "PEA stands for pulseless electrical ____.", ["activity"], "There is electrical activity but no mechanical pulse."],
-  ["Coronary Artery Disease", "An ICD is an implantable cardioverter-____.", ["defibrillator"], "It is the main way to prevent recurrent sudden cardiac death."],
-  ["Coronary Artery Disease", "For a confirmed MI, PCI should open the artery within ____ minutes of arrival.", ["90", "ninety"], "Time is muscle."],
-  ["Coronary Artery Disease", "Cardiac troponin starts to rise ____ to 6 hours after the onset of MI.", ["4", "four"], "It peaks at 10–24 hours."],
-  ["Arterial Disorders", "The six Ps of acute arterial embolism are pain, pallor, pulselessness, paresthesia, paralysis and ____.", ["poikilothermia", "coldness", "cold"], "Poikilothermia means the limb takes on the surrounding temperature (feels cold)."],
-  ["Arterial Disorders", "Surgery is indicated for an abdominal aortic aneurysm wider than ____ cm.", ["5.5"], "Or one that is enlarging."],
-  ["Coagulation", "In DIC, the D-____ level is elevated.", ["dimer", "dimers"], "Fibrin split products are also raised."],
-  ["Red Blood Cells", "Pernicious anemia is caused by a lack of ____ factor.", ["intrinsic"], "Intrinsic factor is needed to absorb vitamin B12."],
-  ["Red Blood Cells", "Aplastic crisis in sickle cell disease is caused by human ____.", ["parvovirus", "parvovirus B19"], "Reticulocytes are absent."],
-  ["Red Blood Cells", "Sickle cell disease is confirmed by hemoglobin ____.", ["electrophoresis"], "The sickling test and smear support the diagnosis."],
-  ["Red Blood Cells", "Meperidine is avoided in sickle crisis because its metabolite ____ can cause seizures.", ["normeperidine", "norpethidine"], "Morphine and hydromorphone are preferred."],
-  ["Red Blood Cells", "The mainstay of treatment for polycythemia vera is ____.", ["phlebotomy", "venesection"], "It lowers blood volume and viscosity."],
-  ["Red Blood Cells", "Hemochromatosis is an iron ____ disorder.", ["overload", "excess"], "Excess iron is deposited in the liver, heart and other organs."],
-  ["Heart Failure", "A weight gain of more than ____ kg in 2 days is often a sign of acute decompensated HF.", ["1.4"], "Daily weights help catch it early."],
-  ["Hypertension", "In a hypertensive emergency, MAP is first lowered by no more than 20% to ____%.", ["25"], "Lowering too fast can cause stroke, MI or renal failure."],
-  ["Neoplastic Disorders", "Hodgkin's lymphoma is identified by ____-Sternberg cells.", ["Reed"], "They are giant, multinucleated cells."],
-  ["Neoplastic Disorders", "In multiple myeloma, ____-Jones proteins appear in the urine.", ["Bence"], "They are M-protein light chains."],
-  ["Neoplastic Disorders", "Rituximab targets the CD____ antigen on B cells.", ["20"], "It is used to treat non-Hodgkin's lymphoma."],
 
   // --- pharmacology ---
   ["Anthelmintics", "The pork tapeworm, which also causes cysticercosis, is Taenia ____.", ["solium"], "The beef tapeworm is Taenia saginata."],
@@ -766,36 +447,6 @@ const F = [
 
 // Short answer, self-marked: [topic, question, key points to tick, explanation]
 const S = [
-  ["Valvular Disorders", "Name the classic triad of symptoms in aortic stenosis.", ["Angina", "Syncope", "Exertional dyspnea"], "These reflect left ventricular failure."],
-  ["Intro to Med-Surg", "List the five phases of the nursing process, in order.", ["Assessment", "Diagnosis", "Planning", "Implementation", "Evaluation"], "The order matters: each phase builds on the one before."],
-  ["Heart Failure", "Name the four main compensatory mechanisms in heart failure.", ["Sympathetic nervous system activation", "Neurohormonal response (RAAS)", "Ventricular dilation", "Ventricular hypertrophy"], "They help at first, but over time they increase the heart's workload."],
-  ["Red Blood Cells", "What would you teach a patient starting oral iron?", ["Take it about an hour before meals (empty stomach)", "Don't take it with antacids or dairy", "Take liquid iron through a straw and rinse the mouth", "Stools may turn dark green or black", "Keep taking it as prescribed even after feeling better"], "GI side effects like constipation and nausea are common; counselling helps patients stick with it."],
-  ["Coronary Artery Disease", "Name the three stages in the development of an atherosclerotic lesion.", ["Fatty streak", "Fibrous plaque", "Complicated lesion"], "The complicated lesion is the most dangerous, since it can rupture and form a thrombus."],
-  ["Neoplastic Disorders", "Name the four major types of leukemia.", ["Acute lymphocytic leukemia (ALL)", "Acute myelogenous leukemia (AML)", "Chronic myelogenous leukemia (CML)", "Chronic lymphocytic leukemia (CLL)"], "They come from combining acute/chronic with lymphoid/myeloid."],
-  ["Hypertension", "Which target organs does hypertension damage?", ["Heart", "Brain", "Peripheral vessels", "Kidneys", "Eyes (retina)"], "These are the main target organ diseases of hypertension."],
-  ["Coronary Artery Disease", "What does PQRST stand for in assessing angina?", ["Precipitating events", "Quality of pain", "Radiation of pain", "Severity of pain", "Timing"], "It gives a structured description of chest pain."],
-  ["Coagulation", "Describe the management of heparin-induced thrombocytopenia.", ["Stop heparin immediately", "Start a direct thrombin inhibitor (or fondaparinux)", "Start warfarin only once platelets reach 150,000/μL"], "Severe clotting may also need plasmapheresis, thrombolytics or surgery."],
-  ["Cardiomyopathy", "Name the four properties of cardiac muscle.", ["Excitability", "Automaticity (rhythmicity)", "Conductivity", "Contractility"], "Together they let the heart generate and spread its own impulses and contract."],
-  ["Leukopenia", "List the key nursing measures for a patient with neutropenia.", ["Monitor for signs of infection and early sepsis", "Take cultures to identify organisms", "Give IV broad-spectrum antibiotics as ordered", "Strict hand washing and a protective environment", "Separate from infected patients"], "Fever in neutropenia is assumed to be infection."],
-  ["Hypertension", "List the lifestyle changes recommended for hypertension.", ["Weight reduction", "DASH diet", "Less dietary sodium", "Moderate alcohol", "Regular physical activity", "Avoid tobacco", "Manage stress and psychosocial factors"], "Lifestyle changes lower BP and overall cardiovascular risk."],
-  ["Cardiomyopathy", "Name the four main characteristics of hypertrophic cardiomyopathy.", ["Massive ventricular hypertrophy", "Rapid, forceful LV contraction", "Impaired relaxation (diastole)", "Obstruction to aortic outflow"], "Outflow obstruction isn't present in every patient."],
-  ["Coagulation", "What are the typical lab results in hemophilia?", ["PT normal", "PTT prolonged", "Platelet count normal", "Bleeding time normal (prolonged in von Willebrand disease)"], "Factor assays confirm which factor is low."],
-  ["Hematology Assessment", "What should a health history for a suspected blood disorder include?", ["Ethnicity and family history", "Nutritional history", "Prescription, over-the-counter drugs and herbal supplements", "Onset, severity and contributing factors of each symptom", "Effect on functional ability, distress and coping"], "Several blood disorders come from nutritional deficiencies or from certain herbs or medications."],
-  ["Neoplastic Disorders", "Name the three stages of chemotherapy for leukemia.", ["Induction", "Post-induction (consolidation / intensification)", "Maintenance"], "Induction aims for remission; the later stages keep leukemic cells away."],
-
-  ["Arterial Disorders", "List the six Ps of acute arterial embolism.", ["Pain", "Pallor", "Pulselessness", "Paresthesia", "Poikilothermia (coldness)", "Paralysis"], "Symptoms depend on embolus size, the organ and collateral flow."],
-  ["Arterial Disorders", "What signs suggest an abdominal aortic aneurysm is rupturing?", ["Constant, intense back (or abdominal) pain", "Falling blood pressure", "Falling hematocrit"], "Retroperitoneal rupture may cause hematomas in the scrotum, perineum or flank."],
-  ["Coronary Artery Disease", "Name the three conditions in the acute coronary syndrome spectrum.", ["Unstable angina", "NSTEMI", "STEMI"], "Partial occlusion gives UA/NSTEMI; total occlusion gives STEMI."],
-  ["Coronary Artery Disease", "What is the immediate emergency management of a patient with suspected ACS?", ["12-lead ECG and continuous monitoring", "Upright position and oxygen to keep saturation above 93%", "IV access", "Sublingual nitroglycerin and chewable aspirin", "Morphine if pain isn't relieved by nitroglycerin"], "Then reperfusion (PCI or thrombolytics) if indicated."],
-  ["Coronary Artery Disease", "List the complications of myocardial infarction.", ["Dysrhythmias", "Heart failure", "Cardiogenic shock", "Papillary muscle dysfunction", "Ventricular aneurysm", "Pericarditis"], "Dysrhythmias are the most common."],
-  ["Red Blood Cells", "Name the four types of sickle cell crisis.", ["Vaso-occlusive", "Aplastic", "Sequestration", "Hemolytic"], "Vaso-occlusive crisis is the most common."],
-  ["Red Blood Cells", "What would you teach a patient to help prevent sickle cell crises?", ["Avoid high altitudes", "Drink enough fluids / avoid dehydration", "Get infections treated promptly", "Avoid hypoxia (and cold)", "Seek medical help quickly when problems start"], "Routine folic acid is also taken because of chronic hemolysis."],
-  ["Coagulation", "List the typical lab findings in DIC.", ["PT and PTT prolonged", "Fibrinogen low", "Platelets low", "Fibrin split products and D-dimer raised"], "Schistocytes may be seen on the blood smear."],
-  ["Coagulation", "How would you manage a joint bleed in a patient with hemophilia?", ["Rest the joint completely", "Apply pressure or ice", "Give the missing clotting factor as ordered", "Give pain relief without aspirin", "Start range-of-motion once bleeding stops"], "This helps prevent crippling deformity."],
-  ["Heart Failure", "Describe the four ACCF/AHA stages of heart failure.", ["A: high risk, no structural disease or symptoms", "B: structural disease, no symptoms ever", "C: structural disease with past or current symptoms", "D: refractory HF needing specialized care"], "Staging guides treatment."],
-  ["Hypertension", "How do a hypertensive emergency and a hypertensive urgency differ?", ["Emergency: BP above about 220/140 with target organ damage", "Urgency: BP above about 180/110 without target organ damage", "Emergency needs IV drugs and intensive care monitoring", "Urgency can usually be managed with oral drugs"], "The rate of rise matters more than the absolute value."],
-  ["Neoplastic Disorders", "List the main clinical features of multiple myeloma.", ["Bone pain (pelvis, spine, ribs)", "Pathologic fractures", "Hypercalcemia", "Renal failure", "Anemia and frequent infections"], "Bence-Jones proteins appear in the urine."],
-  ["Dysrhythmias", "Name the three lethal 'no pulse' rhythms covered in the slides.", ["Ventricular fibrillation", "Asystole", "Pulseless electrical activity (PEA)"], "All need immediate CPR and ACLS."],
 
   // --- pharmacology ---
   ["Fluoroquinolones", "List the main adverse effects of fluoroquinolones.", ["GI upset (nausea, vomiting)", "CNS effects: headache, dizziness, seizures", "Photosensitivity / rashes", "Tendonitis and tendon rupture", "Arthropathy (avoid in children)", "QT prolongation (some agents)"], "Seizures occur mainly with theophylline or NSAIDs."],
@@ -856,9 +507,6 @@ function chip(label, on, onClick) {
   return b;
 }
 function drawStart() {
-  const cr = $("courses"); cr.innerHTML = "";
-  [["Med-Surg", topics.filter(x => !PHARM.has(x))], ["Pharmacology", topics.filter(x => PHARM.has(x))]].forEach(([label, ts]) =>
-    cr.append(chip(label, picked.size === ts.length && ts.every(x => picked.has(x)), () => { picked = new Set(ts); drawStart(); })));
   const t = $("topics"); t.innerHTML = "";
   t.append(chip("All", picked.size === topics.length, () => { picked = picked.size === topics.length ? new Set() : new Set(topics); drawStart(); }));
   topics.forEach(name => t.append(chip(name, picked.has(name), () => { picked.has(name) ? picked.delete(name) : picked.add(name); drawStart(); })));
