@@ -98,8 +98,6 @@
     <p class="sub">Questions drawn from the lecture slides. Pick topics and dive in.</p>
     <div class="label">Topics</div>
     <div class="chips" id="topics"></div>
-    <div class="label">Question type</div>
-    <div class="chips" id="types"></div>
     <div class="label">Questions</div>
     <div class="chips" id="counts"></div>
     <p class="sub" id="avail" style="margin:14px 0 0;font-size:.85rem"></p>
@@ -497,7 +495,7 @@ const $ = id => document.getElementById(id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const topics = [...new Set(ITEMS.map(q => q.topic))];
 const TYPES = { mix: "Mix", mc: "Multiple choice", fill: "Fill in the blank", short: "Short answer" };
-let picked = new Set(topics), type = "mix", count = 10, deck = [], i = 0, score = 0, misses = [], answered = false;
+let picked = new Set(topics), type = "mc", count = 10, deck = [], i = 0, score = 0, misses = [], answered = false;
 const pool = () => ITEMS.filter(q => picked.has(q.topic) && (type === "mix" || q.type === type));
 const fmt = n => +n.toFixed(1);
 
@@ -510,12 +508,10 @@ function drawStart() {
   const t = $("topics"); t.innerHTML = "";
   t.append(chip("All", picked.size === topics.length, () => { picked = picked.size === topics.length ? new Set() : new Set(topics); drawStart(); }));
   topics.forEach(name => t.append(chip(name, picked.has(name), () => { picked.has(name) ? picked.delete(name) : picked.add(name); drawStart(); })));
-  const ty = $("types"); ty.innerHTML = "";
-  Object.entries(TYPES).forEach(([k, label]) => ty.append(chip(label, type === k, () => { type = k; drawStart(); })));
   const c = $("counts"); c.innerHTML = "";
   [10, 25, 50, "All"].forEach(n => c.append(chip(n, count === n, () => { count = n; drawStart(); })));
   const n = pool().length;
-  $("avail").textContent = n ? `${n} questions match your choices.` : "No questions match. Pick more topics or another type.";
+  $("avail").textContent = n ? `${n} questions match your choices.` : "No questions match. Pick at least one topic.";
   $("go").disabled = !n;
   $("go").style.opacity = n ? 1 : .4;
 }
