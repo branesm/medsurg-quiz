@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Med-Surg Lecture Slides</title>
+<title>Nursing Lecture Slides</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
   h1 { font-size: 1.5rem; }
@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-<h1>Med-Surg Lecture Slides</h1>
+<h1>Nursing Lecture Slides</h1>
 <p>Tap a file to download it (PowerPoint). Or <a href="quiz.html" style="display:inline;padding:0">take the practice quiz →</a></p>
 <ul id="files"></ul>
 <script>
@@ -32,6 +32,19 @@ const files = [
   "Leukopenia  Myelodysplastic Syndrome_f15347c5385022c155cc3170e8e61e7a.pptx",
   "Disorders of Coagulation_dc1c510d40a747fecfaa06a0c8b05a83.pptx",
   "Neoplastic Disorders_f4e9ca408e9c512388664e069519ed71.pptx",
+  // pharmacology
+  "WK 1NOTES.pptx",
+  "WK 2 NOTES.pptx",
+  "WK 3 NOTES.pptx",
+  "Phases of drug development.pptx",
+  "Lecture3 Beta-lactams_E (2).ppt",
+  "Nonbeta-lactams_E (3).ppt",
+  "fluoroquinolones.ppt",
+  "lecture7_Antivirals_antifungals.ppt",
+  "lecture8_antimalarialdrugs.pptx",
+  "anti-protozoal-drugs (2).pptx",
+  "Anthelmintic drugs_E.ppt",
+  "schistosomiasis.ppt",
 ];
 const ul = document.getElementById("files");
 for (const f of files) {
@@ -39,7 +52,7 @@ for (const f of files) {
   a.href = encodeURIComponent(f);
   a.download = "";
   // strip the "_hash" suffix and extension for a readable label
-  a.textContent = f.replace(/_[0-9a-f]+\.pptx$|\.pptx$/i, "").replace(/\s+/g, " ").trim();
+  a.textContent = f.replace(/_[0-9a-f]+\.pptx?$|\.pptx?$/i, "").replace(/\s+/g, " ").trim();
   const li = document.createElement("li");
   li.append(a);
   ul.append(li);
