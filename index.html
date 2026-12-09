@@ -15,7 +15,7 @@
 </head>
 <body>
 <h1>Nursing Lecture Slides</h1>
-<p>Tap a file to download it (PowerPoint). Or <a href="quiz.html" style="display:inline;padding:0">take the practice quiz →</a></p>
+<p>Tap a file to download it (PowerPoint or PDF). Or <a href="quiz.html" style="display:inline;padding:0">take the practice quiz →</a></p>
 <ul id="files"></ul>
 <script>
 const files = [
@@ -45,6 +45,9 @@ const files = [
   "anti-protozoal-drugs (2).pptx",
   "Anthelmintic drugs_E.ppt",
   "schistosomiasis.ppt",
+  // pharmacy law
+  "pharmacy-and-poisons-act-cap-244-revised-2002.pdf",
+  "NarcoticDrugsandPsychotropicSubstancesAct4of1994.pdf",
 ];
 const ul = document.getElementById("files");
 for (const f of files) {
@@ -52,7 +55,7 @@ for (const f of files) {
   a.href = encodeURIComponent(f);
   a.download = "";
   // strip the "_hash" suffix and extension for a readable label
-  a.textContent = f.replace(/_[0-9a-f]+\.pptx?$|\.pptx?$/i, "").replace(/\s+/g, " ").trim();
+  a.textContent = f.replace(/_[0-9a-f]+\.pptx?$|\.(pptx?|pdf)$/i, "").replace(/\s+/g, " ").trim();
   const li = document.createElement("li");
   li.append(a);
   ul.append(li);
